@@ -112,6 +112,11 @@ body {
   color: var(--color-text-muted);
 }
 
+.pick {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
 .footer {
   padding: 0 var(--space-4) var(--space-4);
 }

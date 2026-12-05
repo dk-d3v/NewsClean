@@ -2,39 +2,254 @@
   "extDescription": {
     "message": "Removes ads, and the gaps they leave, from Turkish news sites. Collects nothing."
   },
-  "popupSwitchLabel": { "message": "Blocking on this site" },
-  "popupStateOn": { "message": "On" },
-  "popupStateOff": { "message": "Off" },
-  "popupReloadNote": { "message": "The page reloads when you change this." },
-  "popupTargetNote": { "message": "NewsClean has its own rules for this site." },
+  "popupSwitchLabel": {
+    "message": "Blocking on this site"
+  },
+  "popupStateOn": {
+    "message": "On"
+  },
+  "popupStateOff": {
+    "message": "Off"
+  },
+  "popupReloadNote": {
+    "message": "The page reloads when you change this."
+  },
+  "popupTargetNote": {
+    "message": "NewsClean has its own rules for this site."
+  },
   "popupCountNote": {
     "message": "The number on the icon is how many requests were blocked on this page."
   },
-  "popupUnsupported": { "message": "NewsClean does not run on this page." },
-  "popupSettings": { "message": "Settings" },
-  "optionsTitle": { "message": "NewsClean settings" },
-  "disabledHeading": { "message": "Sites where blocking is off" },
+  "popupUnsupported": {
+    "message": "NewsClean does not run on this page."
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "optionsTitle": {
+    "message": "NewsClean settings"
+  },
+  "disabledHeading": {
+    "message": "Sites where blocking is off"
+  },
   "disabledIntro": {
     "message": "NewsClean does nothing on these sites. A site here also covers its subdomains."
   },
-  "disabledEmpty": { "message": "Blocking is on for every site." },
-  "disabledRemove": { "message": "Turn back on" },
+  "disabledEmpty": {
+    "message": "Blocking is on for every site."
+  },
+  "disabledRemove": {
+    "message": "Turn back on"
+  },
   "disabledRemoveLabel": {
     "message": "Turn blocking back on for $SITE$",
-    "placeholders": { "site": { "content": "$1" } }
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   },
-  "addLabel": { "message": "Turn blocking off for a site" },
-  "addHint": { "message": "A site name such as example.com, or a page address." },
-  "addButton": { "message": "Turn off" },
-  "creditsHeading": { "message": "Block lists" },
+  "addLabel": {
+    "message": "Turn blocking off for a site"
+  },
+  "addHint": {
+    "message": "A site name such as example.com, or a page address."
+  },
+  "addButton": {
+    "message": "Turn off"
+  },
+  "creditsHeading": {
+    "message": "Block lists"
+  },
   "creditsIntro": {
     "message": "NewsClean includes these public lists, unchanged, with thanks to their authors:"
   },
-  "creditsLicence": { "message": "licence" },
-  "error_invalid_site": { "message": "Enter a site name such as example.com." },
-  "error_too_many_sites": { "message": "Blocking can be off for at most 500 sites." },
+  "creditsLicence": {
+    "message": "licence"
+  },
+  "error_invalid_site": {
+    "message": "Enter a site name such as example.com."
+  },
+  "error_too_many_sites": {
+    "message": "Blocking can be off for at most 500 sites."
+  },
   "error_newer_state": {
     "message": "These settings were saved by a newer version of NewsClean. Update the extension."
   },
-  "error_apply_failed": { "message": "Chrome could not apply the change. Nothing was changed." }
+  "error_apply_failed": {
+    "message": "Chrome could not apply the change. Nothing was changed."
+  },
+  "popupPick": {
+    "message": "Hide something on this page"
+  },
+  "pickerStart": {
+    "message": "Click the part of the page you want to hide. Escape cancels."
+  },
+  "pickerHide": {
+    "message": "Hide"
+  },
+  "pickerWider": {
+    "message": "Wider"
+  },
+  "pickerNarrower": {
+    "message": "Narrower"
+  },
+  "pickerCancel": {
+    "message": "Cancel"
+  },
+  "pickerCount": {
+    "message": "$COUNT$ element(s) will be hidden on $SITE$. Wider takes the surrounding box.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "site": {
+        "content": "$2"
+      }
+    }
+  },
+  "pickerNoSelector": {
+    "message": "This part cannot be described safely. Try Wider."
+  },
+  "pickerConfirmLarge": {
+    "message": "This covers most of the page. Press Hide again to confirm."
+  },
+  "pickerWholePage": {
+    "message": "The whole page cannot be hidden. Click a smaller part."
+  },
+  "pickerSaved": {
+    "message": "Hidden. It stays hidden on $SITE$; you can undo it on the settings page.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "rulesHeading": {
+    "message": "My rules"
+  },
+  "rulesIntro": {
+    "message": "Rules you add here apply on top of NewsClean’s own."
+  },
+  "blockHeading": {
+    "message": "Blocked web addresses"
+  },
+  "blockEmpty": {
+    "message": "You have not blocked any address."
+  },
+  "blockLabel": {
+    "message": "Block a web address"
+  },
+  "blockHint": {
+    "message": "A site such as ads.example.com, or the start of an address such as example.com/banners/."
+  },
+  "blockButton": {
+    "message": "Block"
+  },
+  "hideHeading": {
+    "message": "Hidden parts of sites"
+  },
+  "hideEmpty": {
+    "message": "You have not hidden anything. Use “Hide something on this page” in the menu."
+  },
+  "hideSiteLabel": {
+    "message": "Site"
+  },
+  "hideSelectorLabel": {
+    "message": "CSS selector"
+  },
+  "hideHint": {
+    "message": "For example .sticky-video. The menu’s picker writes this for you."
+  },
+  "hideButton": {
+    "message": "Hide"
+  },
+  "deleteRule": {
+    "message": "Delete"
+  },
+  "deleteRuleLabel": {
+    "message": "Delete rule $RULE$",
+    "placeholders": {
+      "rule": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileHeading": {
+    "message": "Save and load"
+  },
+  "fileIntro": {
+    "message": "Save your rules to a file, or load rules from a file. Loading adds to your rules and never replaces them."
+  },
+  "fileSave": {
+    "message": "Save my rules to a file"
+  },
+  "fileLoadLabel": {
+    "message": "Load rules from a file"
+  },
+  "fileReport": {
+    "message": "$ADDED$ added, $DUPLICATES$ already present, $REJECTED$ refused.",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "duplicates": {
+        "content": "$2"
+      },
+      "rejected": {
+        "content": "$3"
+      }
+    }
+  },
+  "error_duplicate": {
+    "message": "This rule already exists."
+  },
+  "error_too_many_block_rules": {
+    "message": "You can have at most 1,000 blocked addresses."
+  },
+  "error_too_many_hide_rules": {
+    "message": "You can have at most 2,000 hidden parts."
+  },
+  "error_not_found": {
+    "message": "This rule no longer exists."
+  },
+  "error_picker_failed": {
+    "message": "The picker cannot run on this page."
+  },
+  "error_block_empty": {
+    "message": "Enter a web address."
+  },
+  "error_block_invalid_host": {
+    "message": "Enter a site name such as ads.example.com."
+  },
+  "error_block_bad_characters": {
+    "message": "An address cannot contain spaces or the characters * ^ | $$ \" ' < > \\."
+  },
+  "error_block_too_long": {
+    "message": "This address is too long."
+  },
+  "error_hide_invalid_site": {
+    "message": "Enter a site name such as example.com."
+  },
+  "error_hide_empty": {
+    "message": "Enter a CSS selector."
+  },
+  "error_hide_too_long": {
+    "message": "A selector can be at most 1,000 characters long."
+  },
+  "error_hide_invalid_selector": {
+    "message": "This is not a CSS selector the browser understands."
+  },
+  "error_hide_whole_page": {
+    "message": "This would hide the whole page."
+  },
+  "error_file_not_json": {
+    "message": "This file is not a NewsClean rules file."
+  },
+  "error_file_unknown_format": {
+    "message": "This file is not a NewsClean rules file."
+  },
+  "error_file_newer_version": {
+    "message": "This file was made by a newer version of NewsClean. Update the extension."
+  }
 }

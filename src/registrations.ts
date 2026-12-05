@@ -17,13 +17,14 @@ export function matchPatterns(domains: readonly string[]): string[] {
 export const ALL_PAGES = ['http://*/*', 'https://*/*'];
 
 /**
- * The stylesheet registrations of system design section 5.2: `generic.css` on all pages
- * and one stylesheet per target site. Every registration excludes the sites where
- * blocking is switched off (ADR-0006).
+ * The registrations of system design section 5.2: `generic.css` on all pages, one
+ * stylesheet per target site, and `user-hide.js` on the sites with hide rules. Every one
+ * excludes the sites where blocking is switched off (ADR-0006).
  */
 export function desiredRegistrations(
   sites: readonly Target[],
   disabledSites: readonly string[] = [],
+  hideSites: readonly string[] = [],
 ): RegisteredContentScript[] {
   const exclude = disabledSites.length > 0 ? { excludeMatches: matchPatterns(disabledSites) } : {};
   const generic: RegisteredContentScript = {
@@ -44,7 +45,22 @@ export function desiredRegistrations(
     persistAcrossSessions: true,
     ...exclude,
   }));
-  return [generic, ...perSite];
+  // The user's hide rules, only on the sites that have some (ADR-0007)
+  const userHide: RegisteredContentScript[] =
+    hideSites.length > 0
+      ? [
+          {
+            id: 'user-hide',
+            js: ['user-hide.js'],
+            matches: matchPatterns(hideSites),
+            runAt: 'document_start',
+            allFrames: false,
+            persistAcrossSessions: true,
+            ...exclude,
+          },
+        ]
+      : [];
+  return [generic, ...perSite, ...userHide];
 }
 
 /**

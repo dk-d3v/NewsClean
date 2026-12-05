@@ -318,6 +318,13 @@ page (`html`, `body`, `:root`, `*`), or when the site is not a valid host name.
 Every rejection has a code that maps to a Turkish and an English message. Duplicates are
 reported as "already exists" and not stored twice.
 
+The service worker has no DOM, so it cannot ask the browser whether a selector parses.
+The one validator (`src/validate.ts`) therefore takes that check as an argument: the
+picker, the settings page and the file import, which have a DOM, pass the browser's own
+parser; the service worker checks everything else (site, length, braces, whole-page
+selectors, duplicates, caps). `user-hide.js` adds each rule on its own, so a selector
+that reached storage unparsed would simply not apply.
+
 ### 6.3 Rule file format (R-13)
 
 ```json
@@ -405,6 +412,13 @@ on 2026-12-05 showed that it can install an extension and operate its popup and 
 page once the `--categoryExtensions` flag is set. The same trial did not cover network
 rules, injected stylesheets or the service worker, so the first build phase confirms
 those before anything is built on them (risk K-1 in the implementation plan).
+
+The element picker covers the page with a transparent layer while it runs, so clicks
+reach it even over frames. The MCP plugin's click tool will not click an element that
+another element covers, so development builds give the picker a test hook
+(`window.__newscleanPickerTest.clickAt`, in the extension's isolated world) that runs the
+same click handler at a page position. The code sits under a `DEV:` label that the
+release build drops (esbuild `dropLabels`); the release package does not contain it.
 
 ## 10. Trade-offs made, and what to revisit
 

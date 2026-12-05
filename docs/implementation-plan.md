@@ -253,6 +253,25 @@ loads back into a fresh profile with the same rules.
 
 **Risks and open questions.** K-7, K-8.
 
+**Status.** Built on 2026-12-05. Done: the validator with every refusal code and its
+Turkish and English message; block rules as dynamic rules and hide rules through
+`user-hide.js`; the selector generator and the element picker; the settings page's rule
+lists and the rule file. Checked in Chrome: scenario 3 on each target site (picked
+elements are hidden and stay hidden after a reload, with no flash on sozcu.com.tr's
+`#liveStream`, and after an extension reload); scenario 5 (rules listed, added, refused
+with a reason, deleted; a deleted rule's element shows again); a saved file loaded back
+after all rules were deleted gives the same rules; a mixed file reports each refusal; a
+file that is not JSON and one from a newer version are refused. Lighthouse
+accessibility 100 on the settings page; the picker's bar meets contrast and Escape
+cancels it. Not verified: a real Chrome restart and a truly fresh profile (the MCP
+plugin cannot restart Chrome; deleting every rule stood in for a fresh profile); the
+English texts on screen; the picker's pointer path itself, which the MCP click tool
+cannot drive through the covering layer (a development-build hook drives the same
+handler, see system design section 9). Known limits: the picker is used with a mouse;
+keyboard users add hide rules on the settings page. A selector built from utility
+classes, such as haberturk.com's `img.w-full.h-12`, may break when the site changes
+(K-8).
+
 ---
 
 ## Phase 6: Release

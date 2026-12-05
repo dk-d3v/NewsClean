@@ -14,6 +14,10 @@ const route = createRouter({
   storage: chrome.storage.local,
   targets,
   apply: (state) => reconcile(state, targets, apis),
+  // ADR-0010: the picker is injected into the active tab only when the user asks
+  injectPicker: async (tabId) => {
+    await chrome.scripting.executeScript({ target: { tabId }, files: ['picker.js'] });
+  },
 });
 
 /** Re-derives everything from storage: on install, update and browser start (ADR-0008). */

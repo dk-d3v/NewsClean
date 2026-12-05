@@ -12,6 +12,13 @@ export interface BlockRule {
   createdAt: string;
 }
 
+export interface HideRule {
+  id: string;
+  selector: string;
+  createdAt: string;
+  source: 'picker' | 'manual' | 'import';
+}
+
 export interface StoredState {
   schemaVersion: 1;
   /** Sites where blocking is switched off, at most MAX_DISABLED_SITES. */
@@ -23,6 +30,16 @@ export interface StoredState {
 }
 
 export const SCHEMA_VERSION = 1;
+
+/** Hide rules are stored one key per site, so `user-hide.js` reads only what it needs. */
+export function hideKey(site: Site): string {
+  return `hide:${site}`;
+}
+
+export async function readHideRules(storage: StorageArea, site: Site): Promise<HideRule[]> {
+  const value = (await storage.get([hideKey(site)]))[hideKey(site)];
+  return Array.isArray(value) ? (value as HideRule[]) : [];
+}
 export const MAX_DISABLED_SITES = 500;
 
 /** The part of `chrome.storage.local` the state module uses, so tests can pass a fake. */

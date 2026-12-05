@@ -116,3 +116,46 @@ describe('reconcile', () => {
     expect(chromeState.registered.every((r) => r.excludeMatches === undefined)).toBe(true);
   });
 });
+
+describe('user rules in the reconciler', () => {
+  it('turns block rules into one host rule and one rule per path, below the switch', () => {
+    const rules = desiredDynamicRules({
+      ...defaultState(),
+      blockRules: [
+        { id: 'a', pattern: 'b.example.com', createdAt: '' },
+        { id: 'b', pattern: 'a.example.com', createdAt: '' },
+        { id: 'c', pattern: 'example.com/banners/', createdAt: '' },
+      ],
+    });
+    expect(rules).toEqual([
+      {
+        id: 3,
+        priority: 900_000,
+        action: { type: 'block' },
+        condition: {
+          requestDomains: ['a.example.com', 'b.example.com'],
+          excludedResourceTypes: ['main_frame'],
+        },
+      },
+      {
+        id: 100,
+        priority: 900_000,
+        action: { type: 'block' },
+        condition: { urlFilter: '||example.com/banners/', excludedResourceTypes: ['main_frame'] },
+      },
+    ]);
+  });
+
+  it('registers user-hide.js only for the sites with hide rules', () => {
+    expect(desiredRegistrations(targets, [], []).some((r) => r.id === 'user-hide')).toBe(false);
+    const hide = desiredRegistrations(targets, ['x.com'], ['sozcu.com.tr']).find(
+      (r) => r.id === 'user-hide',
+    );
+    expect(hide).toMatchObject({
+      js: ['user-hide.js'],
+      matches: ['*://sozcu.com.tr/*', '*://*.sozcu.com.tr/*'],
+      excludeMatches: ['*://x.com/*', '*://*.x.com/*'],
+      runAt: 'document_start',
+    });
+  });
+});

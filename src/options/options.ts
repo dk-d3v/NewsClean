@@ -1,12 +1,13 @@
 /**
- * The settings page (system design section 5.4). Phase 4 holds its first section: the
- * sites where blocking is off (R-10), plus the list credits. It reads storage directly
- * and sends every change to the service worker (ADR-0008).
+ * The settings page (system design section 5.4): the sites where blocking is off (R-10),
+ * the user's rules and the rule file (R-12, R-13; in rules.ts), and the list credits.
+ * It reads storage directly and sends every change to the service worker (ADR-0008).
  */
 import sources from '../../lists/sources.json';
 import type { Result } from '../messages.ts';
 import { migrate, siteFromUrl } from '../state.ts';
 import { localise, send } from '../ui/i18n.ts';
+import { initRules } from './rules.ts';
 
 function byId<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
@@ -93,10 +94,13 @@ form.addEventListener('submit', (event) => {
   });
 });
 
-chrome.storage.onChanged.addListener((_changes, area) => {
-  if (area === 'local') void render();
-});
-
 localise();
 renderCredits();
 void render();
+const renderRules = initRules();
+
+chrome.storage.onChanged.addListener((_changes, area) => {
+  if (area !== 'local') return;
+  void render();
+  void renderRules();
+});

@@ -134,13 +134,19 @@ const entries = {
   'service-worker.js': 'src/service-worker.ts',
   'popup/popup.js': 'src/popup/popup.ts',
   'options/options.js': 'src/options/options.ts',
+  'picker.js': 'src/picker.ts',
+  'user-hide.js': 'src/user-hide.ts',
 };
+// Scripts that run inside web pages are classic scripts, not modules
+const pageScripts = new Set(['picker.js', 'user-hide.js']);
 for (const [out, entry] of Object.entries(entries)) {
   await build({
     entryPoints: [join(root, entry)],
     outfile: join(dist, out),
     bundle: true,
-    format: 'esm',
+    format: pageScripts.has(out) ? 'iife' : 'esm',
+    // Code labelled DEV: is kept only in development builds
+    dropLabels: dev ? [] : ['DEV'],
     target: 'chrome120',
     minify: false,
     logLevel: 'warning',

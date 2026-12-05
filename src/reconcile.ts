@@ -14,6 +14,11 @@ export const SITE_SWITCH_RULE_ID = 1;
 export const SITE_SWITCH_INITIATOR_RULE_ID = 2;
 export const SITE_SWITCH_PRIORITY = 1_000_000;
 
+/** The user's block rules: one rule for all plain hosts, one per rule with a path (ADR-0007). */
+export const USER_HOSTS_RULE_ID = 3;
+export const USER_PATH_RULE_FIRST_ID = 100;
+export const USER_RULE_PRIORITY = 900_000;
+
 /** Badge colour: the primary colour of the interface, white text reads on it at 11:1. */
 export const BADGE_COLOUR = '#1E3A5F';
 
@@ -47,6 +52,29 @@ export function desiredDynamicRules(state: StoredState): Rule[] {
       condition: { initiatorDomains: sites },
     });
   }
+  // The user's block rules; never on top-level documents, so no site can be locked out
+  const hosts = state.blockRules.filter((r) => !r.pattern.includes('/')).map((r) => r.pattern);
+  if (hosts.length > 0) {
+    rules.push({
+      id: USER_HOSTS_RULE_ID,
+      priority: USER_RULE_PRIORITY,
+      action: { type: 'block' },
+      condition: {
+        requestDomains: [...new Set(hosts)].sort(),
+        excludedResourceTypes: ['main_frame'],
+      },
+    });
+  }
+  state.blockRules
+    .filter((r) => r.pattern.includes('/'))
+    .forEach((r, index) => {
+      rules.push({
+        id: USER_PATH_RULE_FIRST_ID + index,
+        priority: USER_RULE_PRIORITY,
+        action: { type: 'block' },
+        condition: { urlFilter: `||${r.pattern}`, excludedResourceTypes: ['main_frame'] },
+      });
+    });
   return rules;
 }
 
@@ -61,7 +89,10 @@ export async function reconcile(
     removeRuleIds: existing.map((rule) => rule.id),
     addRules: desiredDynamicRules(state),
   });
-  await syncRegistrations(apis.scripting, desiredRegistrations(targets, state.disabledSites));
+  await syncRegistrations(
+    apis.scripting,
+    desiredRegistrations(targets, state.disabledSites, state.hideSites),
+  );
   await apis.dnr.setExtensionActionOptions({ displayActionCountAsBadgeText: true });
   await apis.action.setBadgeBackgroundColor({ color: BADGE_COLOUR });
 }

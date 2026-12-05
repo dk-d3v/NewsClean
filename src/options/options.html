@@ -44,6 +44,90 @@
           </form>
         </section>
 
+        <section class="card" aria-labelledby="rules-heading">
+          <h2 id="rules-heading" data-i18n="rulesHeading"></h2>
+          <p class="muted" data-i18n="rulesIntro"></p>
+
+          <h3 id="block-heading" data-i18n="blockHeading"></h3>
+          <ul class="rule-list" id="block-list" aria-labelledby="block-heading"></ul>
+          <p class="muted" id="block-empty" data-i18n="blockEmpty" hidden></p>
+          <form class="add-form" id="block-form" novalidate>
+            <label for="block-input" data-i18n="blockLabel"></label>
+            <p class="muted" id="block-hint" data-i18n="blockHint"></p>
+            <div class="add-row">
+              <input
+                type="text"
+                id="block-input"
+                class="input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="ads.example.com"
+                aria-describedby="block-hint block-error"
+              />
+              <button type="submit" class="button" data-i18n="blockButton"></button>
+            </div>
+            <p class="error" id="block-error" role="alert" hidden></p>
+          </form>
+
+          <h3 id="hide-heading" data-i18n="hideHeading"></h3>
+          <ul class="rule-list" id="hide-list" aria-labelledby="hide-heading"></ul>
+          <p class="muted" id="hide-empty" data-i18n="hideEmpty" hidden></p>
+          <form class="add-form" id="hide-form" novalidate>
+            <p class="muted" id="hide-hint" data-i18n="hideHint"></p>
+            <div class="add-row">
+              <div class="field">
+                <label for="hide-site" data-i18n="hideSiteLabel"></label>
+                <input
+                  type="text"
+                  id="hide-site"
+                  class="input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="sozcu.com.tr"
+                  aria-describedby="hide-error"
+                />
+              </div>
+              <div class="field field--wide">
+                <label for="hide-selector" data-i18n="hideSelectorLabel"></label>
+                <input
+                  type="text"
+                  id="hide-selector"
+                  class="input input--code"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder=".sticky-video"
+                  aria-describedby="hide-hint hide-error"
+                />
+              </div>
+              <button type="submit" class="button button--end" data-i18n="hideButton"></button>
+            </div>
+            <p class="error" id="hide-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="file-heading">
+          <h2 id="file-heading" data-i18n="fileHeading"></h2>
+          <p class="muted" data-i18n="fileIntro"></p>
+          <div class="file-row">
+            <button
+              type="button"
+              class="button button--secondary"
+              id="file-save"
+              data-i18n="fileSave"
+            ></button>
+            <input
+              type="file"
+              id="file-load"
+              class="visually-hidden"
+              accept=".json,application/json"
+            />
+            <label class="button button--secondary file-label" for="file-load">
+              <span data-i18n="fileLoadLabel"></span>
+            </label>
+          </div>
+          <div id="file-report" role="status"></div>
+        </section>
+
         <section class="card" aria-labelledby="credits-heading">
           <h2 id="credits-heading" data-i18n="creditsHeading"></h2>
           <p class="muted" data-i18n="creditsIntro"></p>

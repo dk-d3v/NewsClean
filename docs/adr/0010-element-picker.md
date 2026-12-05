@@ -69,6 +69,6 @@ other matches keeps a careless click from hiding a whole list of articles.
 
 ## Action items
 
-1. [ ] Selector generator as a pure function with unit tests on HTML fixtures.
-2. [ ] Picker interface, with Turkish and English strings passed in at injection.
-3. [ ] In-browser check of scenario 3 on each target site.
+1. [x] Selector generator as a pure function with unit tests on HTML fixtures.
+2. [x] Picker interface. The strings come from `chrome.i18n` inside the picker, which content scripts can use, rather than being passed in at injection. Page clicks are intercepted with a transparent layer over the page, which also lets the user pick an ad inside a frame. An id counts as machine-generated from a run of six digits, so ad-slot ids that carry a size, such as `ana_masthead_1056x250`, stay usable.
+3. [x] In-browser check of scenario 3 on each target site. Done 2026-12-05 through the development-build test hook (system design section 9).

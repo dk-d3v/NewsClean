@@ -123,3 +123,130 @@ describe('setSiteEnabled', () => {
     });
   });
 });
+
+describe('block rules', () => {
+  it('adds a rule, refuses a duplicate and deletes by id', async () => {
+    const { route, storage } = setup();
+    const added = await route({ type: 'addBlockRule', pattern: 'https://ads.example.com/' });
+    expect(added).toMatchObject({ ok: true, rule: { pattern: 'ads.example.com' } });
+    expect(await route({ type: 'addBlockRule', pattern: 'ads.example.com' })).toMatchObject({
+      ok: false,
+      error: { code: 'duplicate', messageKey: 'error_duplicate' },
+    });
+    const id = (storage.data.blockRules as { id: string }[])[0]?.id ?? '';
+    expect(await route({ type: 'deleteRule', kind: 'block', id })).toEqual({ ok: true });
+    expect(storage.data.blockRules).toEqual([]);
+  });
+
+  it('refuses a faulty pattern with its code and stores nothing', async () => {
+    const { route, storage, apply } = setup();
+    expect(await route({ type: 'addBlockRule', pattern: '||ads^' })).toMatchObject({
+      ok: false,
+      error: { code: 'block_bad_characters' },
+    });
+    expect(storage.data.blockRules).toBeUndefined();
+    expect(apply).not.toHaveBeenCalled();
+  });
+});
+
+describe('hide rules', () => {
+  it('stores rules per site and keeps the site index', async () => {
+    const { route, storage } = setup();
+    await route({
+      type: 'addHideRule',
+      site: 'www.sozcu.com.tr',
+      selector: '.ad',
+      source: 'picker',
+    });
+    await route({ type: 'addHideRule', site: 'sozcu.com.tr', selector: '.ad2', source: 'manual' });
+    expect(storage.data.hideSites).toEqual(['sozcu.com.tr']);
+    expect(
+      (storage.data['hide:sozcu.com.tr'] as { selector: string }[]).map((r) => r.selector),
+    ).toEqual(['.ad', '.ad2']);
+  });
+
+  it('removes the site from the index when its last rule is deleted', async () => {
+    const { route, storage } = setup();
+    const added = (await route({
+      type: 'addHideRule',
+      site: 'a.com',
+      selector: '.x',
+      source: 'manual',
+    })) as unknown as { rule: { id: string } };
+    await route({ type: 'deleteRule', kind: 'hide', site: 'a.com', id: added.rule.id });
+    expect(storage.data.hideSites).toEqual([]);
+    expect(storage.data['hide:a.com']).toEqual([]);
+  });
+
+  it('refuses a whole-page selector and a duplicate', async () => {
+    const { route } = setup();
+    expect(
+      await route({ type: 'addHideRule', site: 'a.com', selector: 'body', source: 'manual' }),
+    ).toMatchObject({ ok: false, error: { code: 'hide_whole_page' } });
+    await route({ type: 'addHideRule', site: 'a.com', selector: '.x', source: 'manual' });
+    expect(
+      await route({ type: 'addHideRule', site: 'a.com', selector: '.x', source: 'picker' }),
+    ).toMatchObject({ ok: false, error: { code: 'duplicate' } });
+  });
+
+  it('restores the hide list when Chrome refuses the change', async () => {
+    const apply = vi.fn((state: StoredState) =>
+      state.hideSites.length > 0 ? Promise.reject(new Error('refused')) : Promise.resolve(),
+    );
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { route, storage } = setup({ ...defaultState() }, apply);
+    expect(
+      await route({ type: 'addHideRule', site: 'a.com', selector: '.x', source: 'manual' }),
+    ).toMatchObject({ ok: false, error: { code: 'apply_failed' } });
+    expect(storage.data.hideSites).toEqual([]);
+    expect(storage.data['hide:a.com']).toEqual([]);
+  });
+});
+
+describe('importRules', () => {
+  it('adds what is valid and new, counts duplicates and reports each refusal', async () => {
+    const { route, storage } = setup();
+    await route({ type: 'addBlockRule', pattern: 'old.example.com' });
+    const reply = await route({
+      type: 'importRules',
+      entries: {
+        blockRules: [
+          { pattern: 'old.example.com' },
+          { pattern: 'new.example.com' },
+          { pattern: 'bad host' },
+        ],
+        hideRules: [
+          { site: 'sozcu.com.tr', selector: '.ad' },
+          { site: 'sozcu.com.tr', selector: 'html' },
+        ],
+      },
+    });
+    expect(reply).toEqual({
+      ok: true,
+      added: 2,
+      duplicates: 1,
+      rejected: [
+        { entry: 'bad host', code: 'block_bad_characters' },
+        { entry: 'sozcu.com.tr html', code: 'hide_whole_page' },
+      ],
+    });
+    expect((storage.data.blockRules as unknown[]).length).toBe(2);
+    expect(storage.data.hideSites).toEqual(['sozcu.com.tr']);
+  });
+});
+
+describe('startPicker', () => {
+  it('injects the picker into the tab, and reports a failure', async () => {
+    const injectPicker = vi.fn(() => Promise.resolve());
+    const storage = fakeStorage();
+    const route = createRouter({ storage, targets, apply: () => Promise.resolve(), injectPicker });
+    expect(await route({ type: 'startPicker', tabId: 7 })).toEqual({ ok: true });
+    expect(injectPicker).toHaveBeenCalledWith(7);
+    injectPicker.mockRejectedValueOnce(new Error('no access'));
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(await route({ type: 'startPicker', tabId: 7 })).toMatchObject({
+      ok: false,
+      error: { code: 'picker_failed' },
+    });
+  });
+});

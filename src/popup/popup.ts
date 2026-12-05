@@ -15,8 +15,12 @@ const switchInput = byId<HTMLInputElement>('switch');
 const stateText = byId<HTMLParagraphElement>('state');
 const errorText = byId<HTMLParagraphElement>('error');
 
+const pickButton = byId<HTMLButtonElement>('pick');
+
 function showState(enabled: boolean): void {
   switchInput.checked = enabled;
+  // Picking makes sense only where NewsClean is active
+  pickButton.disabled = !enabled;
   stateText.textContent = chrome.i18n.getMessage(enabled ? 'popupStateOn' : 'popupStateOff');
   stateText.dataset.on = String(enabled);
 }
@@ -43,6 +47,14 @@ async function main(): Promise<void> {
   byId('target-note').hidden = !reply.isTarget;
   byId('supported').hidden = false;
   showState(reply.enabled);
+
+  pickButton.addEventListener('click', () => {
+    showError(null);
+    void send<Result<object>>({ type: 'startPicker', tabId }).then((result) => {
+      if (result.ok) window.close();
+      else showError(result.error.messageKey);
+    });
+  });
 
   switchInput.addEventListener('change', () => {
     const enabled = switchInput.checked;

@@ -80,7 +80,7 @@ over a list's exception, which matches what a user expects from "block this addr
 
 ## Action items
 
-1. [ ] Validator module with unit tests for every refusal code.
-2. [ ] `user-hide.js`, kept free of imports so it stays small.
-3. [ ] Reconciler: block rules and the `user-hide` registration.
-4. [ ] In-browser check of scenarios 3 and 5, including a deliberately faulty rule and a faulty file.
+1. [x] Validator module with unit tests for every refusal code.
+2. [x] `user-hide.js`, kept free of imports so it stays small.
+3. [x] Reconciler: block rules and the `user-hide` registration.
+4. [x] In-browser check of scenarios 3 and 5, including a deliberately faulty rule and a faulty file. Done 2026-12-05.

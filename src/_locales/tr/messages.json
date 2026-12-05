@@ -2,39 +2,254 @@
   "extDescription": {
     "message": "Türk haber sitelerindeki reklamları ve bıraktıkları boşlukları kaldırır. Hiçbir veri toplamaz."
   },
-  "popupSwitchLabel": { "message": "Bu sitede engelleme" },
-  "popupStateOn": { "message": "Açık" },
-  "popupStateOff": { "message": "Kapalı" },
-  "popupReloadNote": { "message": "Değiştirdiğinizde sayfa yeniden yüklenir." },
-  "popupTargetNote": { "message": "NewsClean'in bu site için kendi kuralları var." },
+  "popupSwitchLabel": {
+    "message": "Bu sitede engelleme"
+  },
+  "popupStateOn": {
+    "message": "Açık"
+  },
+  "popupStateOff": {
+    "message": "Kapalı"
+  },
+  "popupReloadNote": {
+    "message": "Değiştirdiğinizde sayfa yeniden yüklenir."
+  },
+  "popupTargetNote": {
+    "message": "NewsClean'in bu site için kendi kuralları var."
+  },
   "popupCountNote": {
     "message": "Simgedeki sayı, bu sayfada engellenen istek sayısıdır."
   },
-  "popupUnsupported": { "message": "NewsClean bu sayfada çalışmaz." },
-  "popupSettings": { "message": "Ayarlar" },
-  "optionsTitle": { "message": "NewsClean ayarları" },
-  "disabledHeading": { "message": "Engellemenin kapalı olduğu siteler" },
+  "popupUnsupported": {
+    "message": "NewsClean bu sayfada çalışmaz."
+  },
+  "popupSettings": {
+    "message": "Ayarlar"
+  },
+  "optionsTitle": {
+    "message": "NewsClean ayarları"
+  },
+  "disabledHeading": {
+    "message": "Engellemenin kapalı olduğu siteler"
+  },
   "disabledIntro": {
     "message": "NewsClean bu sitelerde hiçbir şey yapmaz. Buradaki bir site alt alan adlarını da kapsar."
   },
-  "disabledEmpty": { "message": "Engelleme tüm sitelerde açık." },
-  "disabledRemove": { "message": "Yeniden aç" },
+  "disabledEmpty": {
+    "message": "Engelleme tüm sitelerde açık."
+  },
+  "disabledRemove": {
+    "message": "Yeniden aç"
+  },
   "disabledRemoveLabel": {
     "message": "$SITE$ için engellemeyi yeniden aç",
-    "placeholders": { "site": { "content": "$1" } }
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   },
-  "addLabel": { "message": "Bir sitede engellemeyi kapat" },
-  "addHint": { "message": "example.com gibi bir site adı ya da bir sayfa adresi." },
-  "addButton": { "message": "Engellemeyi kapat" },
-  "creditsHeading": { "message": "Engelleme listeleri" },
+  "addLabel": {
+    "message": "Bir sitede engellemeyi kapat"
+  },
+  "addHint": {
+    "message": "example.com gibi bir site adı ya da bir sayfa adresi."
+  },
+  "addButton": {
+    "message": "Engellemeyi kapat"
+  },
+  "creditsHeading": {
+    "message": "Engelleme listeleri"
+  },
   "creditsIntro": {
     "message": "NewsClean şu herkese açık listeleri değiştirmeden içerir; yazarlarına teşekkürler:"
   },
-  "creditsLicence": { "message": "lisans" },
-  "error_invalid_site": { "message": "example.com gibi bir site adı yazın." },
-  "error_too_many_sites": { "message": "Engelleme en fazla 500 sitede kapalı olabilir." },
+  "creditsLicence": {
+    "message": "lisans"
+  },
+  "error_invalid_site": {
+    "message": "example.com gibi bir site adı yazın."
+  },
+  "error_too_many_sites": {
+    "message": "Engelleme en fazla 500 sitede kapalı olabilir."
+  },
   "error_newer_state": {
     "message": "Bu ayarlar NewsClean'in daha yeni bir sürümüyle kaydedilmiş. Eklentiyi güncelleyin."
   },
-  "error_apply_failed": { "message": "Chrome değişikliği uygulayamadı. Hiçbir şey değişmedi." }
+  "error_apply_failed": {
+    "message": "Chrome değişikliği uygulayamadı. Hiçbir şey değişmedi."
+  },
+  "popupPick": {
+    "message": "Bu sayfada bir şeyi gizle"
+  },
+  "pickerStart": {
+    "message": "Gizlemek istediğiniz yere tıklayın. Escape ile vazgeçin."
+  },
+  "pickerHide": {
+    "message": "Gizle"
+  },
+  "pickerWider": {
+    "message": "Daha geniş"
+  },
+  "pickerNarrower": {
+    "message": "Daha dar"
+  },
+  "pickerCancel": {
+    "message": "Vazgeç"
+  },
+  "pickerCount": {
+    "message": "$SITE$ üzerinde $COUNT$ öğe gizlenecek. \"Daha geniş\" çevresindeki kutuyu seçer.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "site": {
+        "content": "$2"
+      }
+    }
+  },
+  "pickerNoSelector": {
+    "message": "Bu bölüm güvenli biçimde tarif edilemiyor. \"Daha geniş\"i deneyin."
+  },
+  "pickerConfirmLarge": {
+    "message": "Bu, sayfanın çoğunu kaplıyor. Onaylamak için Gizle’ye yeniden basın."
+  },
+  "pickerWholePage": {
+    "message": "Sayfanın tamamı gizlenemez. Daha küçük bir bölüme tıklayın."
+  },
+  "pickerSaved": {
+    "message": "Gizlendi. $SITE$ üzerinde gizli kalacak; ayarlar sayfasından geri alabilirsiniz.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "rulesHeading": {
+    "message": "Kurallarım"
+  },
+  "rulesIntro": {
+    "message": "Buraya eklediğiniz kurallar NewsClean’in kendi kurallarına ek olarak uygulanır."
+  },
+  "blockHeading": {
+    "message": "Engellenen web adresleri"
+  },
+  "blockEmpty": {
+    "message": "Henüz bir adres engellemediniz."
+  },
+  "blockLabel": {
+    "message": "Bir web adresini engelle"
+  },
+  "blockHint": {
+    "message": "ads.example.com gibi bir site ya da example.com/banners/ gibi bir adresin başı."
+  },
+  "blockButton": {
+    "message": "Engelle"
+  },
+  "hideHeading": {
+    "message": "Sitelerde gizlenen bölümler"
+  },
+  "hideEmpty": {
+    "message": "Henüz bir şey gizlemediniz. Menüdeki “Bu sayfada bir şeyi gizle”yi kullanın."
+  },
+  "hideSiteLabel": {
+    "message": "Site"
+  },
+  "hideSelectorLabel": {
+    "message": "CSS seçicisi"
+  },
+  "hideHint": {
+    "message": "Örneğin .sticky-video. Menüdeki seçici bunu sizin için yazar."
+  },
+  "hideButton": {
+    "message": "Gizle"
+  },
+  "deleteRule": {
+    "message": "Sil"
+  },
+  "deleteRuleLabel": {
+    "message": "$RULE$ kuralını sil",
+    "placeholders": {
+      "rule": {
+        "content": "$1"
+      }
+    }
+  },
+  "fileHeading": {
+    "message": "Kaydet ve yükle"
+  },
+  "fileIntro": {
+    "message": "Kurallarınızı bir dosyaya kaydedin ya da bir dosyadan yükleyin. Yükleme kurallarınıza ekler, hiçbirini silmez."
+  },
+  "fileSave": {
+    "message": "Kurallarımı dosyaya kaydet"
+  },
+  "fileLoadLabel": {
+    "message": "Dosyadan kural yükle"
+  },
+  "fileReport": {
+    "message": "$ADDED$ eklendi, $DUPLICATES$ zaten vardı, $REJECTED$ reddedildi.",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "duplicates": {
+        "content": "$2"
+      },
+      "rejected": {
+        "content": "$3"
+      }
+    }
+  },
+  "error_duplicate": {
+    "message": "Bu kural zaten var."
+  },
+  "error_too_many_block_rules": {
+    "message": "En fazla 1.000 adres engelleyebilirsiniz."
+  },
+  "error_too_many_hide_rules": {
+    "message": "En fazla 2.000 bölüm gizleyebilirsiniz."
+  },
+  "error_not_found": {
+    "message": "Bu kural artık yok."
+  },
+  "error_picker_failed": {
+    "message": "Seçici bu sayfada çalışamıyor."
+  },
+  "error_block_empty": {
+    "message": "Bir web adresi yazın."
+  },
+  "error_block_invalid_host": {
+    "message": "ads.example.com gibi bir site adı yazın."
+  },
+  "error_block_bad_characters": {
+    "message": "Adreste boşluk ya da * ^ | $$ \" ' < > \\ karakterleri olamaz."
+  },
+  "error_block_too_long": {
+    "message": "Bu adres çok uzun."
+  },
+  "error_hide_invalid_site": {
+    "message": "example.com gibi bir site adı yazın."
+  },
+  "error_hide_empty": {
+    "message": "Bir CSS seçicisi yazın."
+  },
+  "error_hide_too_long": {
+    "message": "Bir seçici en fazla 1.000 karakter olabilir."
+  },
+  "error_hide_invalid_selector": {
+    "message": "Bu, tarayıcının anladığı bir CSS seçicisi değil."
+  },
+  "error_hide_whole_page": {
+    "message": "Bu, sayfanın tamamını gizler."
+  },
+  "error_file_not_json": {
+    "message": "Bu dosya bir NewsClean kural dosyası değil."
+  },
+  "error_file_unknown_format": {
+    "message": "Bu dosya bir NewsClean kural dosyası değil."
+  },
+  "error_file_newer_version": {
+    "message": "Bu dosya NewsClean’in daha yeni bir sürümüyle hazırlanmış. Eklentiyi güncelleyin."
+  }
 }
