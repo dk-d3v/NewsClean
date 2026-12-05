@@ -76,6 +76,17 @@ These are the project owner's own steps; nothing in the repository can do them.
       open one target site to confirm it works.
 - [ ] Close the issues the release fixes, linking the release.
 
+## Updating a local, unpacked installation
+
+Until the store version is live, the project owner runs the release package unpacked
+from `C:\Users\admin\Extensions\NewsClean`. Chrome derives an unpacked extension's id
+from its folder path, so the folder keeps the same name for every version: a new folder
+would be a new extension and lose the switched-off sites and rules.
+
+1. Download `newsclean-<version>.zip` from the GitHub release.
+2. Replace the folder's contents with the zip's contents (keep the folder itself).
+3. Press the reload button of NewsClean on `chrome://extensions`.
+
 ## If the store rejects a version
 
 1. Read the reason in the dashboard email; it names the policy.
