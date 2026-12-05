@@ -1,0 +1,44 @@
+/*
+ * Phase 1 hand-written stylesheet for the haberler.com home page.
+ * Written on 2026-12-05 from the page viewed with no blocker.
+ * Replaced by compiler output in phase 3. Do not use `.reklam-card` on its own:
+ * the "YAZARLAR" (columnists) section carries that class too.
+ */
+
+/* Masthead slot under the header (970x250) */
+#ana_masthead_1056x250 {
+  display: none !important;
+}
+
+/* Masthead slot served in narrower windows (320x100) */
+#ana_masthead_320x100_reklam_divi {
+  display: none !important;
+}
+
+/* Second masthead slot further down the page, with its card wrapper */
+.reklam-card:has(> #ana_masthead_1056x250_2) {
+  display: none !important;
+}
+
+/* Skyscraper slots on the left and right edges (160x600) */
+.ad-left-160 {
+  display: none !important;
+}
+.ad-right-160 {
+  display: none !important;
+}
+
+/* Sidebar slot next to the headline slider (300x600) */
+#manset_sag:has(> #ana_desktop_300x600) {
+  display: none !important;
+}
+
+/* Sticky bottom banner */
+#sticky-ad-container {
+  display: none !important;
+}
+
+/* Floating 970x90 banner from a third-party ad network */
+#notsy-sticky-container_HHL_FLOAT {
+  display: none !important;
+}

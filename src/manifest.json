@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "NewsClean",
+  "version": "0.0.0",
+  "description": "Removes ads from Turkish news sites.",
+  "minimum_chrome_version": "120",
+  "permissions": ["declarativeNetRequest", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "service-worker.js", "type": "module" },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "newsclean", "enabled": true, "path": "rulesets/newsclean.json" }]
+  }
+}
