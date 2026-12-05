@@ -226,8 +226,9 @@ on; an extension reload restores the switch from storage. Lighthouse accessibili
 100 on both pages; keyboard use and focus were checked; the field border was raised to
 3:1. Not verified: a real Chrome restart, which the MCP plugin cannot perform; the
 English texts on screen (the browser runs in Turkish). Requests let through by the
-switch are not counted in the badge (ADR-0013). Known limitation: requests sent by the old
-page while it unloads are still blocked on a switched-off site (system design
+switch are not counted in the badge (ADR-0013). Requests the old page sends while it unloads
+were still blocked on a switched-off site; a second allow rule (ADR-0014) leaves only a
+request from an ad frame on the first reload after switching (system design
 section 7).
 
 ---

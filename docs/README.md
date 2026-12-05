@@ -32,6 +32,7 @@ owner approves them.
 | [0011](adr/0011-technology-stack.md) | TypeScript, esbuild and Vitest, with no frameworks |
 | [0012](adr/0012-skip-the-stage-0-comparison.md) | Skip the stage 0 comparison against existing ad blockers that PRD v1.0 required |
 | [0013](adr/0013-popup-without-blocked-count.md) | Show the blocked count only on the badge, and drop the activeTab permission |
+| [0014](adr/0014-site-switch-initiator-rule.md) | Add a second allow rule for requests a switched-off site sends |
 
 ## The design in five sentences
 

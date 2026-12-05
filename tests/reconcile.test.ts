@@ -51,6 +51,16 @@ describe('desiredDynamicRules', () => {
     expect(desiredDynamicRules(defaultState())).toEqual([]);
   });
 
+  it('also allows requests the switched-off sites send, for pages being torn down', () => {
+    const rules = desiredDynamicRules({ ...defaultState(), disabledSites: ['sozcu.com.tr'] });
+    expect(rules[1]).toEqual({
+      id: 2,
+      priority: SITE_SWITCH_PRIORITY,
+      action: { type: 'allow' },
+      condition: { initiatorDomains: ['sozcu.com.tr'] },
+    });
+  });
+
   it('allows every request of switched-off sites, above every other rule', () => {
     const [rule] = desiredDynamicRules({
       ...defaultState(),
@@ -83,7 +93,7 @@ describe('reconcile', () => {
     const { chromeState, apis, raw } = fakeChrome();
     chromeState.rules = [{ id: 7, priority: 1, action: { type: 'block' }, condition: {} }];
     await reconcile({ ...defaultState(), disabledSites: ['haberler.com'] }, targets, apis);
-    expect(chromeState.rules.map((r) => r.id)).toEqual([1]);
+    expect(chromeState.rules.map((r) => r.id)).toEqual([1, 2]);
     expect(chromeState.registered).toHaveLength(targets.length + 1);
     expect(chromeState.badge).toBe(true);
     expect(raw.action.setBadgeBackgroundColor).toHaveBeenCalledWith({ color: BADGE_COLOUR });

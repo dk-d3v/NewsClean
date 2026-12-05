@@ -1,6 +1,6 @@
 # ADR-0006: Implement the per-site switch with one allow rule and registration exclusions
 
-**Status:** Proposed
+**Status:** Proposed; point 1 extended by [ADR-0014](0014-site-switch-initiator-rule.md)
 **Date:** 2026-12-05
 **Deciders:** Project owner
 
@@ -19,7 +19,8 @@ and scripts. Stylesheets listed in the manifest cannot be turned off per site.
 1. **Network.** The service worker keeps one dynamic rule with the action
    `allowAllRequests`, matching top-level documents whose domain is in the list of
    switched-off sites, at priority 1,000,000, above every other rule. Chrome then lets
-   every request made by such a page through.
+   every request made by such a page through. ADR-0014 adds a second rule for requests
+   the page sends while it is being torn down, which this rule does not cover.
 2. **Stylesheets and scripts.** All of them are registered at run time with
    `chrome.scripting.registerContentScripts`, not in the manifest. Each registration's
    `excludeMatches` holds two patterns per switched-off site (`*://site/*` and

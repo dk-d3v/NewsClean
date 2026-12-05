@@ -9,8 +9,9 @@ import type { Target } from './targets.ts';
 
 type Rule = chrome.declarativeNetRequest.Rule;
 
-/** The site switch: id and priority of system design section 5.3. */
+/** The site switch: ids and priority of system design section 5.3. */
 export const SITE_SWITCH_RULE_ID = 1;
+export const SITE_SWITCH_INITIATOR_RULE_ID = 2;
 export const SITE_SWITCH_PRIORITY = 1_000_000;
 
 /** Badge colour: the primary colour of the interface, white text reads on it at 11:1. */
@@ -29,15 +30,21 @@ export interface ReconcileApis {
 export function desiredDynamicRules(state: StoredState): Rule[] {
   const rules: Rule[] = [];
   if (state.disabledSites.length > 0) {
-    // One rule lets every request of a switched-off site's pages through (ADR-0006)
+    const sites = [...state.disabledSites].sort();
+    // Every request of a switched-off site's pages is let through (ADR-0006)
     rules.push({
       id: SITE_SWITCH_RULE_ID,
       priority: SITE_SWITCH_PRIORITY,
       action: { type: 'allowAllRequests' },
-      condition: {
-        requestDomains: [...state.disabledSites].sort(),
-        resourceTypes: ['main_frame'],
-      },
+      condition: { requestDomains: sites, resourceTypes: ['main_frame'] },
+    });
+    // Also requests such a page sends while it is torn down, which the rule above
+    // misses (ADR-0014). No resource types: every type except top-level documents.
+    rules.push({
+      id: SITE_SWITCH_INITIATOR_RULE_ID,
+      priority: SITE_SWITCH_PRIORITY,
+      action: { type: 'allow' },
+      condition: { initiatorDomains: sites },
     });
   }
   return rules;

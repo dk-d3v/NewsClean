@@ -258,6 +258,7 @@ The reconciler replaces the whole set of dynamic rules each time state changes:
 | Rule | Action | Condition | Priority |
 |---|---|---|---|
 | Site switch | `allowAllRequests` | top-level documents whose domain is in `disabledSites` | 1,000,000 |
+| Site switch, requests the site sends | `allow` | initiator domain in `disabledSites`, any type but top-level documents (ADR-0014) | 1,000,000 |
 | User block rules, plain hosts | `block` | request domain in the list of blocked hosts | 900,000 |
 | User block rules with a path | `block`, one rule each | URL pattern | 900,000 |
 
@@ -358,7 +359,7 @@ Pages read state directly from storage. Every change goes through the service wo
 | Derived rules or registrations drift from stored state (crash mid-update, Chrome update) | The reconciler runs on install, on update, on browser start and after every change. It is idempotent: it computes the full desired set and replaces what is there. |
 | Two changes arrive at once (popup and settings page) | The service worker runs changes one at a time through a single promise queue. |
 | A user rule fails to apply as a network rule | The reconciler reports the failing rule; the change is rolled back in storage and the page shows the error. |
-| During a reload of a switched-off site, the old page sends requests while it unloads (beacons, pixels in ad frames) | Chrome does not apply the site's allow rule to a document that is being torn down, so the lists can still block those few requests, and the badge may show a small number. The new page is not affected. Seen in phase 4; a second allow rule keyed on the request's initiator would cover most of them, but changes ADR-0006 and is not done. |
+| During a reload of a switched-off site, the old page sends requests while it unloads (beacons, pixels in ad frames) | Chrome does not apply `allowAllRequests` to a document that is being torn down. A second allow rule keyed on the initiator lets through every such request the site itself sends (ADR-0014). A request sent at that moment from an ad frame inside the page has the ad server as initiator and can still be blocked: one YouTube ping on the first reload after switching, none on later reloads. |
 | The user-hide script throws | It is wrapped in one `try`/`catch` and does nothing else on the page. The page is unaffected; the user's hidden element shows. |
 | A list rule hides real content on some site | The user switches the site off. The fix ships as an exception rule in the next release. |
 | A new extension version changes the stored schema | `schemaVersion` drives a migration in the update handler. Unknown future versions are left untouched. |
