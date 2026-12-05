@@ -96,9 +96,9 @@ the manifest with the hand-written `newsclean` ruleset (5 rules) and the stylesh
 the haberler.com home page; the service worker that registers one stylesheet per target
 site; `rules/targets.json` (article URLs still empty); the in-browser check (4 ad
 scripts blocked, 7 ad slots hidden with no flash, the columnists section left visible);
-Q-4 closed in section 11 of the system design, which also settles risk K-1. Open: CI has not run, because the
-repository has no GitHub remote yet; the "fresh clone builds with one command" check needs
-a first commit.
+Q-4 closed in section 11 of the system design, which also settles risk K-1; a fresh
+clone of the first commit passes `npm ci` and `npm run check`. Open: CI has not run,
+because the repository has no GitHub remote yet.
 
 ---
 
