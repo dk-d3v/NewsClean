@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkRuleset, findNetworkCalls } from '../tools/checks.ts';
+import { lintRules } from '../tools/compiler/lint.ts';
 
 const block = (extra: object = {}) => ({
   id: 1,
@@ -37,9 +38,18 @@ describe('checkRuleset', () => {
       checkRuleset([block({ condition: { resourceTypes: ['main_frame', 'script'] } })]),
     ).toHaveLength(1);
   });
+});
 
-  it('passes the hand-written ruleset', () => {
-    const rules: unknown = JSON.parse(readFileSync('rules/handwritten/newsclean.json', 'utf8'));
-    expect(checkRuleset(rules)).toEqual([]);
+describe("the project's own rule files", () => {
+  it('pass the lint', () => {
+    const targets = JSON.parse(readFileSync('rules/targets.json', 'utf8')) as {
+      site: string;
+      domains: string[];
+    }[];
+    const read = (path: string) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+    expect(lintRules(read('rules/ad-networks.txt'), null)).toEqual([]);
+    for (const target of targets) {
+      expect(lintRules(read(`rules/sites/${target.site}.txt`), target.domains)).toEqual([]);
+    }
   });
 });

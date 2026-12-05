@@ -172,6 +172,21 @@ extension. Any leftover that CSS cannot reach is listed with its reason.
 
 **Risks and open questions.** K-2, K-5, K-6, K-7.
 
+**Status.** Built on 2026-12-05; one condition not yet checked. Done: the own-rule
+subset with its lint and `docs/rule-authoring.md`; the leftover survey of both check
+pages of each site (`docs/site-notes/`); `rules/sites/<site>.txt` (none of the phase 1
+network rules was needed, the lists cover them, so `rules/ad-networks.txt` holds no
+rule yet); the per-site stylesheets from the compiler; `docs/checklists/`; the GitHub
+issue form. On all six pages no visible ad, empty ad space or ad label remains after
+scrolling to the bottom, apart from the leftovers listed with their reasons in the site
+notes (a YouTube pre-roll ad inside sozcu.com.tr's embedded stream, which CSS and
+network rules cannot reach, K-5; empty "related" headings that haberturk.com leaves with
+no extension too). Every element the stylesheets select is hidden (in-page check); no
+ad-blocker wall was seen (K-6). Video, comments and the sliders work, and with the
+extension every page loads faster than without it
+([measurement](measurements/2026-12-05-phase-2-speed.md)). Not yet checked: a photo
+gallery on each site.
+
 ---
 
 ## Phase 4: Per-site control

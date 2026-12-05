@@ -1,0 +1,8 @@
+! NewsClean rules for haberturk.com (ADR-0005). See docs/rule-authoring.md.
+! Every rule is restricted to haberturk.com and has a comment saying what it removes.
+! Leftovers and their reasons: docs/site-notes/haberturk.com.md
+
+! Basın İlan Kurumu official-notice widget beside the "BİLGİ" block on the home page.
+! The lists already hide this widget on haberler.com and sozcu.com.tr. The frame is
+! hidden rather than its wrapper: a `div:has(...)` rule would be checked on every div.
+haberturk.com##iframe[src^="https://medya.ilan.gov.tr/"]

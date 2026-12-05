@@ -1,0 +1,4 @@
+! NewsClean rules for Turkish ad networks the public lists miss (ADR-0005).
+! These block requests on all sites. Every rule has a comment saying what it blocks.
+! Check first that EasyList and the AdGuard Turkish filter do not already cover a host.
+! See docs/rule-authoring.md.

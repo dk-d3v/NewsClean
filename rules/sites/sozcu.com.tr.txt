@@ -1,0 +1,22 @@
+! NewsClean rules for sozcu.com.tr (ADR-0005). See docs/rule-authoring.md.
+! Every rule is restricted to sozcu.com.tr and has a comment saying what it removes.
+! Leftovers and their reasons: docs/site-notes/sozcu.com.tr.md
+!
+! The site uses Bootstrap utility classes such as `.d-flex`, which set `display` with
+! `!important`. The lists' one-class rules (`.reklam`, `.ad`) lose to them, so the
+! rules below name the element type and two classes to win on specificity.
+
+! "KEŞFET" heading left above the hidden sponsored-content section on the home page
+sozcu.com.tr##div.reklam.section-heading
+
+! Empty bordered 300x250 ad box in the Plus column of the home page
+sozcu.com.tr##div.ad.ad-desktop
+
+! Ad row between the headline blocks of the home page (wide windows)
+sozcu.com.tr##div.ad.ad-cols
+
+! In-text ad container inside articles
+sozcu.com.tr##div.dfp-container
+
+! Taboola sponsored-content widget; its box is hidden by the lists, this stops its requests
+||taboola.com^$domain=sozcu.com.tr,third-party

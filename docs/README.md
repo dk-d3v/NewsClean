@@ -45,8 +45,9 @@ every release.
 
 ## Documents that later phases add
 
-`docs/rule-authoring.md`, `docs/site-notes/<site>.md` and `docs/checklists/<site>.md`
-(phase 3), `docs/release-runbook.md` (phase 6).
+Phase 3 added [rule-authoring.md](rule-authoring.md), `site-notes/<site>.md` and
+`checklists/<site>.md`; measurements are kept in `measurements/`. Phase 6 adds
+`docs/release-runbook.md`.
 
 ## A change after the first PRD
 

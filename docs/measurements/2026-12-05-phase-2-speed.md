@@ -61,3 +61,21 @@ work before DOMContentLoaded, with no consistent effect on what the reader sees 
 the fallback would save that time on other sites but leave blank ad boxes there. The
 release speed check (system design section 9) repeats this comparison, so a growing cost
 would show.
+
+## Repeat with the phase 3 rules (same day)
+
+The same method, with the extension off and with the shipped setup after the phase 3
+rules were added (median of 3 loads, ms):
+
+| Site | Setup | FCP | LCP | DCL | Load | Requests |
+|---|---|---|---|---|---|---|
+| haberler.com | No extension | 304 | 320 | 358 | 694 | 176 |
+| | NewsClean | 244 | 248 | 246 | 303 | 60 |
+| sozcu.com.tr | No extension | 304 | 304 | 473 | 890 | 167 |
+| | NewsClean | 164 | 164 | 225 | 262 | 80 |
+| haberturk.com | No extension | 188 | 568 | 296 | 890 | 170 |
+| | NewsClean | 96 | 96 | 146 | 425 | 126 |
+
+Every page loads faster with NewsClean on every measure, which meets phase 3's condition
+that page load is not slower than without the extension. On sozcu.com.tr the Taboola
+block cut the requests from 91 (phase 2 build) to 80.

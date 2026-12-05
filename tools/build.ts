@@ -15,6 +15,7 @@ import {
   siteSelectors,
   toCss,
 } from './compiler/hiding.ts';
+import { lintRules } from './compiler/lint.ts';
 import { compileNetwork } from './compiler/network.ts';
 import { readSources, type SnapshotRecord } from './sources.ts';
 import type { Target } from '../src/targets.ts';
@@ -43,14 +44,43 @@ const targets = readJson<Target[]>('rules/targets.json');
 const targetDomains = new Map(targets.map((t) => [t.site, t.domains]));
 const snapshots = readJson<SnapshotRecord[]>('lists/vendor/manifest.json');
 
-// Network rulesets: the project's own (hand-written until phase 3), then one per list
+// The project's own rules (ADR-0005): lint first, so a faulty rule stops the build
+const ownFiles = [
+  {
+    path: 'rules/ad-networks.txt',
+    domains: null as readonly string[] | null,
+    site: null as string | null,
+  },
+  ...targets.map((t) => ({ path: `rules/sites/${t.site}.txt`, domains: t.domains, site: t.site })),
+];
+const ownTexts: string[] = [];
+const ownHidingCount: Record<string, number> = {};
+for (const file of ownFiles) {
+  if (!existsSync(join(root, file.path))) {
+    problems.push(`${file.path}: missing`);
+    continue;
+  }
+  const text = read(file.path);
+  for (const p of lintRules(text, file.domains))
+    problems.push(`${file.path}:${p.line}: ${p.message}`);
+  ownTexts.push(text);
+  if (file.site) {
+    ownHidingCount[file.site] = text.split('\n').filter((l) => /^[^!#]*#@?#/.test(l.trim())).length;
+  }
+}
+
+// Network rulesets: the project's own, then one per list
 const rulesets: { id: string; rules: Rule[] }[] = [];
 const report: Record<string, unknown> = { builtAt: new Date().toISOString(), rulesets: {} };
 const rulesetReport = report.rulesets as Record<string, unknown>;
 
-const ownRules = readJson<Rule[]>('rules/handwritten/newsclean.json');
-rulesets.push({ id: 'newsclean', rules: ownRules });
-rulesetReport.newsclean = { rules: ownRules.length, source: 'rules/handwritten/newsclean.json' };
+const own = await compileNetwork(ownTexts.join('\n'));
+rulesets.push({ id: 'newsclean', rules: own.rules });
+rulesetReport.newsclean = {
+  rules: own.rules.length,
+  dropped: own.dropped,
+  converterErrors: own.converterErrors,
+};
 
 const hiding = emptyHidingInput();
 for (const source of readSources(root)) {
@@ -68,8 +98,8 @@ for (const source of readSources(root)) {
     converterErrors: network.converterErrors,
   };
 }
-// The project's exceptions come last, so they can undo a list rule (ADR-0004)
-collectHiding(read('rules/handwritten/hiding-exceptions.txt'), targetDomains, hiding);
+// The project's hiding rules come last, so their exceptions can undo a list rule (ADR-0004)
+for (const text of ownTexts) collectHiding(text, targetDomains, hiding);
 
 for (const { id, rules } of rulesets) {
   problems.push(...checkRuleset(rules).map((p) => `${id} ruleset: ${p}`));
@@ -85,14 +115,17 @@ write('css/generic.css', toCss(generic, 'Generic hiding rules from the public li
 const siteReport: Record<string, unknown> = {};
 for (const target of targets) {
   const selectors = siteSelectors(hiding, target.site);
-  const ownPath = `rules/handwritten/site-${target.site}.css`;
-  const own = existsSync(join(root, ownPath)) ? read(ownPath) : '';
   write(
     `css/site-${target.site}.css`,
-    toCss(selectors, `List hiding rules for ${target.site}.`) +
-      (own ? `\n/* Project rules for ${target.site} (${ownPath}) */\n${own}` : ''),
+    toCss(
+      selectors,
+      `Hiding rules for ${target.site}: the lists' and rules/sites/${target.site}.txt.`,
+    ),
   );
-  siteReport[target.site] = { listSelectors: selectors.length, ownRules: own ? ownPath : null };
+  siteReport[target.site] = {
+    selectors: selectors.length,
+    ownRules: ownHidingCount[target.site] ?? 0,
+  };
 }
 report.hiding = { genericSelectors: generic.length, sites: siteReport, dropped: hiding.dropped };
 
@@ -129,7 +162,7 @@ console.log(
     `regex ${s.regexRules} of ${s.regexLimit}\n` +
     `  hiding: generic.css ${generic.length} selectors; ` +
     targets
-      .map((t) => `${t.site} ${(siteReport[t.site] as { listSelectors: number }).listSelectors}`)
+      .map((t) => `${t.site} ${(siteReport[t.site] as { selectors: number }).selectors}`)
       .join(', ') +
     `\n  full report: dist/reports/rules-report.json`,
 );

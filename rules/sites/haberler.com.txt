@@ -1,0 +1,30 @@
+! NewsClean rules for haberler.com (ADR-0005). See docs/rule-authoring.md.
+! Every rule is restricted to haberler.com and has a comment saying what it removes.
+! Leftovers and their reasons: docs/site-notes/haberler.com.md
+
+! Masthead slot under the header on wide windows (970x250)
+haberler.com###ana_masthead_1056x250
+
+! Masthead slot under the header on narrower windows (320x100)
+haberler.com###ana_masthead_320x100_reklam_divi
+
+! Second masthead slot further down the home page, with its card wrapper.
+! Not `.reklam-card` on its own: the columnists section ("YAZARLAR") has that class too.
+haberler.com##.reklam-card:has(> #ana_masthead_1056x250_2)
+
+! Skyscraper slots on the left and right edges (160x600)
+haberler.com##.ad-left-160
+haberler.com##.ad-right-160
+
+! Sidebar slot next to the headline slider (300x600)
+haberler.com###manset_sag:has(> #ana_desktop_300x600)
+
+! Sticky bottom banner
+haberler.com###sticky-ad-container
+
+! Floating 970x90 banner from a third-party ad network
+haberler.com###notsy-sticky-container_HHL_FLOAT
+
+! Undo the AdGuard Turkish filter's "haberler.com##.reklam-card", which also hides the
+! columnists section ("YAZARLAR"). The one real ad card is hidden by the rule above.
+haberler.com#@#.reklam-card

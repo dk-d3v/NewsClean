@@ -1,0 +1,66 @@
+name: Site sorunu / Site problem
+description: >-
+  Geçen bir reklam, boş kalan bir reklam alanı ya da bozulan bir sayfa bildirin.
+  Report an ad that got through, an empty ad space left behind, or a page that broke.
+title: '[site] '
+labels: ['site-report']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler! Hedef sitelerdeki sorunlar 7 gün içinde ele alınır.
+        Thank you! Problems on the target sites are handled within 7 days.
+
+        NewsClean hiçbir veri göndermez; bu yüzden sorunu yalnızca sizin anlatımınızla görebiliriz.
+        NewsClean sends no data, so we can only see the problem through your report.
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options:
+        - haberler.com
+        - sozcu.com.tr
+        - haberturk.com
+        - Başka bir site / Another site
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Sayfa adresi / Page address
+      description: Sorunun görüldüğü sayfanın tam adresi. / The full address of the page.
+      placeholder: https://www.sozcu.com.tr/...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Sorun / Problem
+      options:
+        - Reklam geçti / An ad got through
+        - Boş reklam alanı ya da "Reklam" yazısı kaldı / An empty ad space or an "ad" label was left
+        - Sayfanın bir parçası kayboldu / Part of the page disappeared
+        - Video, yorumlar ya da galeri çalışmıyor / Video, comments or a gallery do not work
+        - Başka / Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Ne gördünüz? / What did you see?
+      description: >-
+        Sorun sayfanın neresinde? Eklentiyi bu sitede kapatınca düzeliyor mu?
+        Where on the page is it? Does it go away when you switch the extension off for this site?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Ekran görüntüsü / Screenshot
+      description: Görüntüyü buraya sürükleyip bırakın. / Drag and drop the image here.
+  - type: input
+    id: version
+    attributes:
+      label: NewsClean ve Chrome sürümü / NewsClean and Chrome version
+      description: chrome://extensions ve chrome://version sayfalarında görünür. / Shown on chrome://extensions and chrome://version.
+      placeholder: NewsClean 0.1.0, Chrome 158

@@ -64,5 +64,5 @@ cannot write a rule the build would silently drop.
 
 ## Action items
 
-1. [ ] Implement the own-rule lint and document the subset in `docs/rule-authoring.md` (phase 3).
-2. [ ] Create `rules/targets.json` with the three sites (phase 1).
+1. [x] Implement the own-rule lint and document the subset in `docs/rule-authoring.md` (phase 3). Done 2026-12-05.
+2. [x] Create `rules/targets.json` with the three sites (phase 1).

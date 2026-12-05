@@ -3,18 +3,18 @@
     "site": "haberler.com",
     "domains": ["haberler.com"],
     "homeUrl": "https://www.haberler.com/",
-    "articleUrl": ""
+    "articleUrl": "https://www.haberler.com/guncel/bakanlik-harita-paylasip-uyardi-bu-illerde-20494894-haberi/"
   },
   {
     "site": "sozcu.com.tr",
     "domains": ["sozcu.com.tr"],
     "homeUrl": "https://www.sozcu.com.tr/",
-    "articleUrl": ""
+    "articleUrl": "https://www.sozcu.com.tr/yeraltindaki-2-600-yillik-dev-yapi-uzaydan-tespit-edildi-p386973"
   },
   {
     "site": "haberturk.com",
     "domains": ["haberturk.com"],
     "homeUrl": "https://www.haberturk.com/",
-    "articleUrl": ""
+    "articleUrl": "https://www.haberturk.com/bilim-insanlari-kalbi-koruyabilecek-gunluk-kahve-miktarini-belirledi-3905648"
   }
 ]

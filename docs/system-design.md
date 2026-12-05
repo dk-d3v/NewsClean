@@ -178,9 +178,8 @@ is what lets anyone check that the store package matches the public source (PRD 
    an exception on a foreign site does not cost coverage on the target sites. Rules
    restricted by negation only (`~site##...`) and target-site rules that negate one of
    that site's subdomains are dropped, since a per-site stylesheet cannot express them.
-   The project's exceptions are read last, so they can undo a list rule on a target site;
-   until the own-rule files of phase 3 exist they live in
-   `rules/handwritten/hiding-exceptions.txt`.
+   The project's own rules are read last, so their exceptions can undo a list rule on a
+   target site.
 7. **Validate every selector** with a CSS parser and write one selector per CSS rule, so
    one bad selector can never disable its neighbours.
 8. **Write the report** (`dist/reports/rules-report.json`): counts per source, per kind,
@@ -192,17 +191,25 @@ Own rules use the same filter syntax as the public lists, limited to a small sub
 (ADR-0005). Each rule has a comment above it saying what it removes:
 
 ```
-! Site: sozcu.com.tr
-! Sticky video ad at the bottom right of article pages
-sozcu.com.tr##.sticky-video-ad
-! "Reklam" label left above the masthead slot
-sozcu.com.tr##.masthead-ad-label
-! Local ad network not covered by the public lists
-||ads.example-network.com.tr^$domain=sozcu.com.tr
+! Empty bordered 300x250 ad box in the Plus column of the home page
+sozcu.com.tr##div.ad.ad-desktop
+! Taboola sponsored-content widget; its box is hidden by the lists, this stops its requests
+||taboola.com^$domain=sozcu.com.tr,third-party
 ```
 
-(The selectors above are illustrations, not real findings.) A lint step fails the build
-when a rule in `rules/sites/<site>.txt` is not restricted to that site, or has no comment.
+The build lints every own-rule file before anything else and fails, with file and line,
+on syntax outside the subset, on a rule in `rules/sites/<site>.txt` not restricted to
+that site, and on a rule with no comment. The network rules of all own files go through
+the same converter as the lists into the `newsclean` ruleset; the hiding rules go into
+the per-site stylesheets. How to write and check a rule is in
+[rule-authoring.md](rule-authoring.md); what each site still shows, and why, is in
+`docs/site-notes/<site>.md`.
+
+A hiding rule loses when the page sets `display` with `!important` and a selector of
+higher specificity, as Bootstrap's utility classes do on sozcu.com.tr. The compiled
+rules keep the plain form of ADR-0004; a project rule that names the element more
+precisely wins in those cases, and the per-site checklist lists any selected element
+that is still displayed.
 
 ## 5. Run-time design
 
