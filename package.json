@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Chrome extension that removes ads from Turkish news sites.",
+  "license": "GPL-3.0-only",
   "type": "module",
   "engines": {
     "node": ">=24"

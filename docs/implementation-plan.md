@@ -240,7 +240,7 @@ loads back into a fresh profile with the same rules.
    7 days, and while fixes are waiting a release goes out at least every two weeks.
 6. Submission for store review.
 
-**Depends on.** Phases 1 to 5, and the project owner's licence decision (Q-6).
+**Depends on.** Phases 1 to 5. The licence decision (Q-6) was taken on 2026-12-05: GPL-3.0.
 
 **Done when.** The first public version is available on the Chrome Web Store and on
 GitHub, and the runbook has been followed once from start to finish.
