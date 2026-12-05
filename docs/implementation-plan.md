@@ -91,14 +91,14 @@ service worker of the extension, or the gaps are written down with a workaround.
 
 **Risks and open questions.** Q-4, K-1.
 
-**Status.** Built on 2026-12-05, not yet complete. Done: the repository and tooling;
+**Status.** Done on 2026-12-05: the repository and tooling;
 the manifest with the hand-written `newsclean` ruleset (5 rules) and the stylesheet for
 the haberler.com home page; the service worker that registers one stylesheet per target
 site; `rules/targets.json` (article URLs still empty); the in-browser check (4 ad
 scripts blocked, 7 ad slots hidden with no flash, the columnists section left visible);
 Q-4 closed in section 11 of the system design, which also settles risk K-1; a fresh
-clone of the first commit passes `npm ci` and `npm run check`. Open: CI has not run,
-because the repository has no GitHub remote yet.
+clone of the first commit passes `npm ci` and `npm run check`; CI passed on GitHub
+(github.com/dk-d3v/NewsClean, run 47534629796). Phase 1 is done.
 
 ---
 
@@ -127,6 +127,17 @@ rules report is printed in CI; running `lists:update` followed by a build needs 
 editing; and the speed comparison is recorded with the decision it led to.
 
 **Risks and open questions.** Q-2, Q-3, Q-7, K-3, K-4.
+
+**Status.** Built on 2026-12-05; one decision open. Done: the converter spike (Q-2, Q-3
+and Q-7 closed in section 11 of the system design; K-3 did not happen); `lists/sources.json`,
+`npm run lists:update` and the first snapshots; the compiler steps; the build checks
+(budget, regex count, priority ceiling, top-level documents, selector validity, no
+network code); the report, printed by every build and so in CI. Chrome loads the three
+rulesets with no warning (checked with `getEnabledRulesets`). On the three home pages the
+lists caught one false positive, the haberler.com columnists section, now undone by a
+project exception. Open: the speed comparison is recorded in
+[measurements/2026-12-05-phase-2-speed.md](measurements/2026-12-05-phase-2-speed.md), and
+the decision on ADR-0004 point 6 waits for the project owner.
 
 ---
 

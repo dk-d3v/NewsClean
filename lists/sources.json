@@ -1,0 +1,22 @@
+[
+  {
+    "id": "easylist",
+    "name": "EasyList",
+    "url": "https://easylist.to/easylist/easylist.txt",
+    "file": "easylist.txt",
+    "licence": "GPL-3.0-or-later OR CC-BY-SA-3.0",
+    "licenceUrl": "https://easylist.to/pages/licence.html",
+    "authors": "The EasyList authors",
+    "homepage": "https://easylist.to/"
+  },
+  {
+    "id": "adguard-tr",
+    "name": "AdGuard Turkish filter",
+    "url": "https://filters.adtidy.org/extension/chromium-mv3/filters/13.txt",
+    "file": "adguard-tr.txt",
+    "licence": "GPL-3.0",
+    "licenceUrl": "https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE",
+    "authors": "AdGuard Software Ltd and the AdGuard Filters contributors",
+    "homepage": "https://github.com/AdguardTeam/AdGuardFilters"
+  }
+]

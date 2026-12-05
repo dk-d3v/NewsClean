@@ -6,8 +6,27 @@
   "minimum_chrome_version": "120",
   "permissions": ["declarativeNetRequest", "scripting"],
   "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "service-worker.js", "type": "module" },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
   "declarative_net_request": {
-    "rule_resources": [{ "id": "newsclean", "enabled": true, "path": "rulesets/newsclean.json" }]
+    "rule_resources": [
+      {
+        "id": "newsclean",
+        "enabled": true,
+        "path": "rulesets/newsclean.json"
+      },
+      {
+        "id": "adguard-tr",
+        "enabled": true,
+        "path": "rulesets/adguard-tr.json"
+      },
+      {
+        "id": "easylist",
+        "enabled": true,
+        "path": "rulesets/easylist.json"
+      }
+    ]
   }
 }

@@ -75,6 +75,6 @@ reproducible builds and a reviewable diff of what changed in the lists between r
 
 ## Action items
 
-1. [ ] Phase 2 spike: convert both lists, record rule counts and dropped-rule reasons (answers Q-2, Q-3).
-2. [ ] Write `lists/sources.json` with URL, licence and authors for each list (answers Q-7; feeds the credits).
-3. [ ] Implement `lists:update` with checksum recording and a size-change warning (a list that shrinks by more than 20% is treated as a failed download).
+1. [x] Phase 2 spike: convert both lists, record rule counts and dropped-rule reasons (answers Q-2, Q-3). Done 2026-12-05; the converter has moved to the package `@adguard/dnr-converter`, the same AdGuard converter under a new name.
+2. [x] Write `lists/sources.json` with URL, licence and authors for each list (answers Q-7; feeds the credits).
+3. [x] Implement `lists:update` with checksum recording and a size-change warning (a list that shrinks by more than 20% is treated as a failed download).

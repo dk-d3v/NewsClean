@@ -1,0 +1,18 @@
+[
+  {
+    "file": "easylist.txt",
+    "url": "https://easylist.to/easylist/easylist.txt",
+    "downloadedAt": "2026-12-05T15:02:56.000Z",
+    "sha256": "f664093d9e1f282708cfc052bb25c631e30fcccf60c23b24493cf6ac7702ae93",
+    "bytes": 2124090,
+    "version": "202612051454"
+  },
+  {
+    "file": "adguard-tr.txt",
+    "url": "https://filters.adtidy.org/extension/chromium-mv3/filters/13.txt",
+    "downloadedAt": "2026-12-05T15:02:56.386Z",
+    "sha256": "84dba48f1c9cc70f161f6187f72aabaef51e37ad04710c2b1f4167639c87d7eb",
+    "bytes": 435580,
+    "version": "2.0.70.50"
+  }
+]

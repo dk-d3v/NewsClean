@@ -13,9 +13,23 @@ export function matchPatterns(domains: readonly string[]): string[] {
   return domains.flatMap((domain) => [`*://${domain}/*`, `*://*.${domain}/*`]);
 }
 
-/** One stylesheet registration per target site (system design section 5.2). */
+/** All http and https pages, for `generic.css`. */
+export const ALL_PAGES = ['http://*/*', 'https://*/*'];
+
+/**
+ * The stylesheet registrations of system design section 5.2: `generic.css` on all pages
+ * and one stylesheet per target site.
+ */
 export function desiredRegistrations(sites: readonly Target[]): RegisteredContentScript[] {
-  return sites.map((target) => ({
+  const generic: RegisteredContentScript = {
+    id: 'generic-css',
+    css: ['css/generic.css'],
+    matches: ALL_PAGES,
+    runAt: 'document_start',
+    allFrames: false,
+    persistAcrossSessions: true,
+  };
+  const perSite = sites.map((target): RegisteredContentScript => ({
     id: `site-css:${target.site}`,
     css: [`css/site-${target.site}.css`],
     matches: matchPatterns(target.domains),
@@ -23,6 +37,7 @@ export function desiredRegistrations(sites: readonly Target[]): RegisteredConten
     allFrames: false,
     persistAcrossSessions: true,
   }));
+  return [generic, ...perSite];
 }
 
 /**

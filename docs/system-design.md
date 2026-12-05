@@ -157,14 +157,30 @@ is what lets anyone check that the store package matches the public source (PRD 
    reason in the report: rules that need script, redirect and header rules, rules that
    block top-level documents or pop-ups, hiding rules with non-standard selector syntax,
    and regular-expression rules Chrome cannot run.
-3. **Convert network rules** to declarativeNetRequest JSON, one ruleset per source.
+3. **Convert network rules** to declarativeNetRequest JSON, one ruleset per source, with
+   AdGuard's converter (`@adguard/dnr-converter`, the package the converter of ADR-0002
+   moved to). Its output is then made to fit the design: only "block" and "allow" rules
+   are kept; a rule with no resource types gets `main_frame` excluded, a rule that lists
+   `main_frame` has it removed, and a rule that applied only to top-level documents is
+   dropped; a priority of 900,000 or more (the converter gives `$important` rules
+   1,000,000 and above) is lowered to 899,999, so such a rule still beats the lists'
+   exceptions but not the site switch or a user's rule; rules are renumbered from 1.
 4. **Compact**: merge rules that differ only in a plain domain pattern into one rule with
-   a list of request domains. This is the main defence against the rule cap.
+   a list of request domains. This is the main defence against the rule cap. Only
+   `||host^` is merged: without the closing `^`, `||host` is a prefix match and does not
+   mean the same as a request domain.
 5. **Enforce the budget** (section 8). The build fails if the budget is exceeded.
 6. **Compile hiding rules** into `generic.css` (rules with no site restriction, minus any
    selector that has an exception anywhere) and one `site-<site>.css` per target site
    (list rules scoped to that site's domains, the project's own rules for it, minus that
-   site's exceptions).
+   site's exceptions). A generic selector held out of `generic.css` because some other
+   site excepts it is added to each target site's stylesheet that does not except it, so
+   an exception on a foreign site does not cost coverage on the target sites. Rules
+   restricted by negation only (`~site##...`) and target-site rules that negate one of
+   that site's subdomains are dropped, since a per-site stylesheet cannot express them.
+   The project's exceptions are read last, so they can undo a list rule on a target site;
+   until the own-rule files of phase 3 exist they live in
+   `rules/handwritten/hiding-exceptions.txt`.
 7. **Validate every selector** with a CSS parser and write one selector per CSS rule, so
    one bad selector can never disable its neighbours.
 8. **Write the report** (`dist/reports/rules-report.json`): counts per source, per kind,
@@ -359,9 +375,12 @@ with the user's other extensions, but that share is not guaranteed, and a rulese
 does not fit is silently not enabled. NewsClean therefore treats 30,000 as a hard cap
 (ADR-0003).
 
-Whether EasyList fits after compaction is not known yet; it is the first thing the list
-pipeline phase measures. ADR-0003 gives the order in which rules are dropped if it does
-not.
+Measured on 2026-12-05 (Q-2): after conversion and compaction EasyList gives 3,758 rules
+and the AdGuard Turkish filter 1,381, so with the project's own rules the three rulesets
+hold about 5,150 rules, under a sixth of the budget. Compaction does most of the work:
+49,000 of EasyList's network rules are plain `||host^` rules that merge into about 150.
+The drop order of ADR-0003 is therefore not implemented; the build fails if the budget is
+ever exceeded, and the drop order is built then.
 
 ## 9. Testing approach
 
@@ -412,12 +431,12 @@ and the implementation plan refer to these ids.
 | Id | Question | Who answers | Needed by |
 |---|---|---|---|
 | Q-1 | Closed on 2026-12-05. It asked whether the stage 0 comparison of PRD v1.0 confirms the gap claimed in PRD section 2. The project owner decided the comparison is not needed (ADR-0012), and PRD v1.1 no longer has that stage. | Project owner | Closed |
-| Q-2 | How many declarativeNetRequest rules do EasyList and the AdGuard Turkish filter become after conversion and compaction? | Measured in phase 2 | Phase 2 |
-| Q-3 | Does the chosen converter library (ADR-0002) do what its documentation says with the current lists? Its current API was not checked while writing this design. | Phase 2 spike | Phase 2 |
+| Q-2 | Closed on 2026-12-05. EasyList gives 3,758 rules and the AdGuard Turkish filter 1,381 after conversion and compaction (section 8). | Measured in phase 2 | Closed |
+| Q-3 | Closed on 2026-12-05. Yes. The converter now ships as `@adguard/dnr-converter` (version 2.1.1, GPL-3.0-only); its API matches its documentation. Of EasyList's 55,862 network lines it could not convert 2,793, mostly options it does not support; the build counts them in the report. `npm audit` reports a vulnerable `zod` inside its parser; it runs only at build time on the committed list snapshots. | Phase 2 spike | Closed |
 | Q-4 | Closed on 2026-12-05. It asked whether the Chrome DevTools MCP plugin works with an extension that has network rules, registered stylesheets and a service worker. Answer: yes, on the phase 1 build. `list_pages` lists the service worker (as `sw-N`, a number that changes after each extension reload) and `evaluate_script` runs code in it, so registrations and enabled rulesets can be read from Chrome. Blocked requests show in `list_network_requests` as `net::ERR_BLOCKED_BY_CLIENT`, and in a development build (`npm run build:dev`, which adds `declarativeNetRequestFeedback`) `getMatchedRules` gives the count per rule. Hidden boxes are checked by computed style; an init script passed to `navigate_page` can record each ad slot's style the moment it is inserted, which is the test for R-5 (no flash). Not checked: whether the injected extension stylesheet itself can be seen from the page; computed styles make that unnecessary. | Phase 1 | Closed |
 | Q-5 | Does the built-in badge count need no further permission, and can the popup read the count with `activeTab`? Recalled from Chrome's behaviour, not confirmed in the documentation read for this design. | Phase 4 | Phase 4 |
 | Q-6 | Licence: EasyList and the AdGuard filters are, to my knowledge, under GPL-3.0 (EasyList also CC BY-SA), and the recommended converter is GPL-3.0. Shipping the lists inside the package will most likely decide the project's own licence. The PRD assigns this to the project owner. | Project owner | Before the repository is made public |
-| Q-7 | Exact download URLs for the two lists, and whether to use the variants AdGuard publishes for Manifest V3 extensions. | Phase 2 | Phase 2 |
+| Q-7 | Closed on 2026-12-05. EasyList from `https://easylist.to/easylist/easylist.txt`; the AdGuard Turkish filter from AdGuard's Manifest V3 variant, `https://filters.adtidy.org/extension/chromium-mv3/filters/13.txt`. Both are recorded in `lists/sources.json`. | Phase 2 | Closed |
 | Q-8 | Closed on 2026-12-05. It asked whether the Chrome Web Store's rules place any condition on ad blockers that this design does not meet. Answer: none that requires a design change. The rules create duties for later phases, listed in section 11.1. | Phase 0 | Closed |
 
 ### 11.1 Chrome Web Store policy notes (answer to Q-8)

@@ -23,16 +23,21 @@ describe('matchPatterns', () => {
 });
 
 describe('desiredRegistrations', () => {
-  it('registers one top-frame stylesheet per target site at document_start', () => {
+  it('registers generic.css plus one top-frame stylesheet per target site at document_start', () => {
     const registrations = desiredRegistrations(targets);
-    expect(registrations).toHaveLength(targets.length);
+    expect(registrations).toHaveLength(targets.length + 1);
+    expect(registrations[0]).toMatchObject({
+      id: 'generic-css',
+      css: ['css/generic.css'],
+      matches: ['http://*/*', 'https://*/*'],
+    });
     for (const registration of registrations) {
       expect(registration.runAt).toBe('document_start');
       expect(registration.allFrames).toBe(false);
       expect(registration.persistAcrossSessions).toBe(true);
       expect(registration.js).toBeUndefined();
     }
-    expect(registrations[0]).toMatchObject({
+    expect(registrations[1]).toMatchObject({
       id: 'site-css:haberler.com',
       css: ['css/site-haberler.com.css'],
     });

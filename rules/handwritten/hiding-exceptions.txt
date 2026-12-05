@@ -1,0 +1,9 @@
+! Project exceptions to the lists' hiding rules (ADR-0004, ADR-0005), in filter syntax.
+! A stopgap for phase 2: the own-rule files of phase 3 (rules/sites/<site>.txt) replace it.
+!
+! Site: haberler.com
+! The AdGuard Turkish filter's "haberler.com##.reklam-card" also hides the columnists
+! section ("YAZARLAR") on the home page, which carries the same class. The one real ad
+! card is hidden by `.reklam-card:has(> #ana_masthead_1056x250_2)` in
+! site-haberler.com.css. Seen on 2026-12-05.
+haberler.com#@#.reklam-card

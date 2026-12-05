@@ -20,7 +20,7 @@ interface RuleLike {
   id?: unknown;
   priority?: unknown;
   action?: { type?: unknown };
-  condition?: { resourceTypes?: unknown; excludedResourceTypes?: unknown };
+  condition?: { resourceTypes?: unknown; excludedResourceTypes?: unknown; regexFilter?: unknown };
 }
 
 /**
@@ -60,4 +60,45 @@ export function checkRuleset(rules: unknown): string[] {
     }
   }
   return problems;
+}
+
+/** Chrome's guaranteed static rule count, and its limit on regex rules (ADR-0003). */
+export const RULE_BUDGET = 30_000;
+export const REGEX_BUDGET = 1_000;
+
+export interface BudgetSummary {
+  rules: number;
+  ruleLimit: number;
+  regexRules: number;
+  regexLimit: number;
+  headroom: number;
+}
+
+/** Checks the rulesets together against the static rule budget (ADR-0003). */
+export function checkBudget(rulesets: readonly (readonly RuleLike[])[]): {
+  summary: BudgetSummary;
+  problems: string[];
+} {
+  const rules = rulesets.reduce((sum, set) => sum + set.length, 0);
+  const regexRules = rulesets
+    .flat()
+    .filter(
+      (rule) => (rule.condition as { regexFilter?: unknown } | undefined)?.regexFilter,
+    ).length;
+  const problems: string[] = [];
+  if (rules > RULE_BUDGET)
+    problems.push(`${rules} static rules exceed the budget of ${RULE_BUDGET}`);
+  if (regexRules > REGEX_BUDGET) {
+    problems.push(`${regexRules} regex rules exceed the budget of ${REGEX_BUDGET}`);
+  }
+  return {
+    summary: {
+      rules,
+      ruleLimit: RULE_BUDGET,
+      regexRules,
+      regexLimit: REGEX_BUDGET,
+      headroom: RULE_BUDGET - rules,
+    },
+    problems,
+  };
 }
