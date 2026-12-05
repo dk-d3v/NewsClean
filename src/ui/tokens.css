@@ -19,8 +19,14 @@
   --slate-700: #334155;
   --slate-800: #1e293b;
   --slate-900: #0f172a;
+  --green-50: #f0fdf4;
+  --green-200: #bbf7d0;
   --green-700: #15803d;
   --green-400: #4ade80;
+  --green-950: #052e16;
+  --navy-50: #eef3f9;
+  --navy-100: #dbe7f5;
+  --navy-900: #172a45;
   --red-700: #b91c1c;
   --red-300: #fca5a5;
 
@@ -32,6 +38,7 @@
   --space-6: 32px;
   --radius-sm: 6px;
   --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-full: 999px;
   --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-size-sm: 13px;
@@ -53,6 +60,16 @@
   --color-success: var(--green-700); /* 5.0:1 on background */
   --color-danger: var(--red-700); /* 6.5:1 on background, 6.2:1 on surface */
   --color-focus: var(--navy-700);
+  /* Status surfaces: a state is always shown by icon and text too, never colour alone */
+  --color-on-surface: var(--green-50);
+  --color-on-border: var(--green-200);
+  --color-on-text: var(--green-700); /* 4.8:1 on its surface */
+  --color-off-surface: var(--slate-50);
+  --color-off-border: var(--slate-300);
+  --color-off-text: var(--slate-600); /* 7.2:1 on its surface */
+  --color-badge-surface: var(--navy-100);
+  --color-badge-text: var(--navy-700); /* 9.2:1 on its surface */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
 
   /* Component */
   --switch-track-off: var(--slate-500); /* 4.8:1 against the white thumb */
@@ -64,6 +81,8 @@
   /* A form field's outline needs 3:1 against its background (WCAG 1.4.11) */
   --input-border: var(--slate-500); /* 4.8:1 on background */
   --focus-ring: 0 0 0 3px var(--color-focus);
+  --hero-bg: var(--navy-700);
+  --hero-text: var(--slate-0); /* 11.5:1 */
 
   color-scheme: light dark;
 }
@@ -84,6 +103,17 @@
     --switch-track-off: var(--slate-500); /* 3.8:1 on background */
     --switch-track-on: var(--green-700); /* 3.6:1 on background */
     --input-border: var(--slate-400); /* 7.0:1 on background */
+    --color-on-surface: var(--green-950);
+    --color-on-border: #14532d;
+    --color-on-text: var(--green-400); /* 8.6:1 on its surface */
+    --color-off-surface: var(--slate-800);
+    --color-off-border: var(--slate-700);
+    --color-off-text: var(--slate-400); /* 5.7:1 on its surface */
+    --color-badge-surface: var(--navy-900);
+    --color-badge-text: var(--navy-300); /* 8.0:1 on its surface */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --hero-bg: var(--navy-900);
+    --hero-text: var(--slate-50); /* 13.6:1 */
   }
 }
 
@@ -94,6 +124,11 @@
 }
 
 /* Shared base */
+/* Components set their own display; the hidden attribute must still win */
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {

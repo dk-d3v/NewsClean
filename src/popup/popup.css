@@ -1,5 +1,6 @@
 body {
-  width: 320px;
+  width: 340px;
+  background: var(--color-surface);
 }
 
 .header {
@@ -7,6 +8,7 @@ body {
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
+  background: var(--color-background);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -26,21 +28,127 @@ body {
 
 .wordmark {
   font-weight: 700;
-  font-size: var(--font-size-md);
 }
 
 .main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   padding: var(--space-4);
 }
 
 .main p {
-  margin: 0 0 var(--space-2);
+  margin: 0;
 }
 
-.site {
-  font-size: var(--font-size-xl);
+/* Status card: the state of the current site, by icon, words and colour */
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-on-border);
+  background: var(--color-on-surface);
+  transition:
+    background var(--duration) ease,
+    border-color var(--duration) ease;
+}
+
+.status[data-state='off'],
+.status--idle {
+  border-color: var(--color-off-border);
+  background: var(--color-off-surface);
+}
+
+.status-icon svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.status .icon-on {
+  fill: var(--color-on-text);
+}
+
+.status .icon-on .mark {
+  fill: none;
+  stroke: var(--color-on-surface);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status .icon-off,
+.status[data-state='off'] .icon-on {
+  display: none;
+}
+
+.status[data-state='off'] .icon-off {
+  display: block;
+}
+
+.icon-off .outline,
+.icon-off .mark-off,
+.icon-info {
+  fill: none;
+  stroke: var(--color-off-text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status-text {
+  min-width: 0;
+}
+
+.status-title {
+  font-size: var(--font-size-lg);
   font-weight: 700;
+  color: var(--color-on-text);
+}
+
+.status[data-state='off'] .status-title,
+.status--idle .status-title {
+  color: var(--color-off-text);
+}
+
+.status-site {
+  font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.status--idle .status-site {
+  font-weight: 400;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-badge-surface);
+  color: var(--color-badge-text);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.badge svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.card {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
 }
 
 .switch-row {
@@ -49,12 +157,22 @@ body {
   justify-content: space-between;
   gap: var(--space-3);
   min-height: 44px;
-  margin-bottom: var(--space-1);
+}
+
+.switch-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .switch-label {
   font-weight: 600;
   cursor: pointer;
+}
+
+.switch-hint {
+  font-weight: 400;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
 }
 
 /* A checkbox drawn as a switch; its role and checked state carry the meaning */
@@ -80,6 +198,7 @@ body {
   height: 22px;
   border-radius: 50%;
   background: var(--switch-thumb);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.3);
   transition: transform var(--duration) ease;
 }
 
@@ -100,27 +219,100 @@ body {
   opacity: 0.6;
 }
 
-.state {
-  font-weight: 600;
-}
-
-.state[data-on='true'] {
-  color: var(--color-success);
-}
-
-.state[data-on='false'] {
-  color: var(--color-text-muted);
-}
-
-.pick {
-  width: 100%;
+.card .error {
   margin-top: var(--space-2);
 }
 
-.footer {
-  padding: 0 var(--space-4) var(--space-4);
+/* Actions: full-width rows with an icon, a label and a chevron */
+.actions {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 
-.footer .button {
-  width: 100%;
+.action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration) ease;
+}
+
+.action + .action {
+  border-top: 1px solid var(--color-border);
+}
+
+.action:hover {
+  background: var(--color-surface);
+}
+
+.action:focus-visible {
+  border-radius: 0;
+  box-shadow: inset 0 0 0 3px var(--color-focus);
+}
+
+.action:disabled {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+}
+
+.action span {
+  flex: 1;
+}
+
+.action svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action:disabled svg {
+  stroke: var(--color-text-muted);
+}
+
+.action svg .dot {
+  fill: var(--color-primary);
+}
+
+.action .chevron {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-text-muted);
+}
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.footer svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }

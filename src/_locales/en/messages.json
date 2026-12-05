@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "NewsClean – Ad blocker for Turkish news sites"
+  },
   "extDescription": {
     "message": "Removes ads, and the gaps they leave, from Turkish news sites. Collects nothing."
   },
@@ -251,5 +254,29 @@
   },
   "error_file_newer_version": {
     "message": "This file was made by a newer version of NewsClean. Update the extension."
+  },
+  "popupStatusOn": {
+    "message": "Protected"
+  },
+  "popupStatusOff": {
+    "message": "Off on this site"
+  },
+  "popupTargetBadge": {
+    "message": "Custom rules for this site"
+  },
+  "popupUnsupportedTitle": {
+    "message": "Not active here"
+  },
+  "optionsTagline": {
+    "message": "Ads blocked on every site, with extra care for Turkish news sites."
+  },
+  "summaryDisabled": {
+    "message": "sites switched off"
+  },
+  "summaryBlocked": {
+    "message": "addresses blocked"
+  },
+  "summaryHidden": {
+    "message": "parts hidden"
   }
 }

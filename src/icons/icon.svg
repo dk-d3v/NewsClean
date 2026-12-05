@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- NewsClean icon: the shield of the interface's logo. The artwork fills the central
+       96x96 px with 16 px of transparent margin, as the Chrome Web Store asks for. -->
+  <path d="M64 16 28 30v28c0 25 15.4 44.6 36 54 20.6-9.4 36-29 36-54V30L64 16Z" fill="#1E3A5F"/>
+  <path d="m47 64 12 12 23-24" fill="none" stroke="#FFFFFF" stroke-width="11"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

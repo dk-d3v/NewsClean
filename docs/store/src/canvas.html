@@ -1,0 +1,166 @@
+<!doctype html>
+<!--
+  Source of the store images that are composed rather than captured: the popup
+  screenshot (1280x800) and the small promo tile (440x280), in Turkish and English.
+  Open with ?view=popup-tr, popup-en, promo-tr or promo-en, and capture at the exact size.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --navy: #1e3a5f;
+        --ink: #0f172a;
+        --muted: #475569;
+        --paper: #f8fafc;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          Arial,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+      }
+      .canvas {
+        width: 1280px;
+        height: 800px;
+        box-sizing: border-box;
+        padding: 0 120px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 80px;
+        background: linear-gradient(135deg, #eef3f9 0%, #dfe8f3 100%);
+      }
+      .copy {
+        max-width: 560px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 32px;
+      }
+      .brand svg {
+        width: 48px;
+        height: 48px;
+      }
+      .brand span {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      h1 {
+        font-size: 52px;
+        line-height: 1.12;
+        margin: 0 0 24px;
+        color: var(--ink);
+      }
+      p {
+        font-size: 24px;
+        line-height: 1.45;
+        margin: 0;
+        color: var(--muted);
+      }
+      .shot {
+        border-radius: 14px;
+        overflow: hidden;
+        background: white;
+        box-shadow:
+          0 24px 60px rgba(15, 23, 42, 0.22),
+          0 0 0 1px rgba(15, 23, 42, 0.08);
+      }
+      .shot img {
+        display: block;
+        width: 360px;
+      }
+      .promo {
+        width: 440px;
+        height: 280px;
+        box-sizing: border-box;
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        background: var(--navy);
+        color: white;
+      }
+      .promo .brand {
+        margin: 0;
+      }
+      .promo .brand span {
+        color: white;
+        font-size: 34px;
+      }
+      .promo .brand svg {
+        width: 56px;
+        height: 56px;
+      }
+      .promo p {
+        color: #dbe7f5;
+        font-size: 22px;
+        line-height: 1.35;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <template id="shield">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <path d="M64 16 28 30v28c0 25 15.4 44.6 36 54 20.6-9.4 36-29 36-54V30L64 16Z" fill="FILL" />
+        <path
+          d="m47 64 12 12 23-24"
+          fill="none"
+          stroke="STROKE"
+          stroke-width="11"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </template>
+
+    <div class="canvas" id="popup" hidden>
+      <div class="copy">
+        <div class="brand" data-shield="#1E3A5F,#FFFFFF"><span>NewsClean</span></div>
+        <h1
+          data-tr="Bir site sorun çıkarırsa tek tıkla kapatın"
+          data-en="If a site misbehaves, switch it off with one click"
+        ></h1>
+        <p
+          data-tr="Menü, sitede engellemenin açık olup olmadığını gösterir. Simgedeki sayı bu sayfada engellenen istek sayısıdır."
+          data-en="The menu shows whether blocking is on for the site. The number on the icon is how many requests were blocked on the page."
+        ></p>
+      </div>
+      <div class="shot"><img id="popup-img" alt="" /></div>
+    </div>
+
+    <div class="promo" id="promo" hidden>
+      <div class="brand" data-shield="#FFFFFF,#1E3A5F"><span>NewsClean</span></div>
+      <p
+        data-tr="Türk haber sitelerinde reklamsız, derli toplu okuma"
+        data-en="Ad-free, tidy reading on Turkish news sites"
+      ></p>
+    </div>
+
+    <script>
+      const [what, lang] = (new URLSearchParams(location.search).get('view') || 'popup-tr').split(
+        '-',
+      );
+      document.documentElement.lang = lang;
+      const shield = document.getElementById('shield').innerHTML;
+      for (const el of document.querySelectorAll('[data-shield]')) {
+        const [fill, stroke] = el.dataset.shield.split(',');
+        el.insertAdjacentHTML('afterbegin', shield.replace('FILL', fill).replace('STROKE', stroke));
+      }
+      for (const el of document.querySelectorAll('[data-tr]')) el.textContent = el.dataset[lang];
+      document.getElementById('popup-img').src = `popup.${lang}.png`;
+      document.getElementById(what).hidden = false;
+    </script>
+  </body>
+</html>

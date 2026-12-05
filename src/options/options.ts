@@ -7,6 +7,7 @@ import sources from '../../lists/sources.json';
 import type { Result } from '../messages.ts';
 import { migrate, siteFromUrl } from '../state.ts';
 import { localise, send } from '../ui/i18n.ts';
+import { rowMain, setCount } from './row.ts';
 import { initRules } from './rules.ts';
 
 function byId<T extends HTMLElement>(id: string): T {
@@ -54,10 +55,11 @@ async function render(): Promise<void> {
           },
         );
       });
-      item.append(name, button);
+      item.append(rowMain(site, name), button);
       return item;
     }),
   );
+  setCount('count-disabled', sites.length);
   list.hidden = sites.length === 0;
   empty.hidden = sites.length > 0;
 }

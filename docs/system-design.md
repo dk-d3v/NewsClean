@@ -267,12 +267,16 @@ switch always wins and a user's block rule always beats a list's exception.
 
 ### 5.4 User interface
 
-- **Popup.** Site name; switch "Blocking on this site"; (the blocked count is on the badge only, ADR-0013);
-  button "Hide something on this page"; link to settings. On pages that are not http or
-  https it shows one line saying the extension does not run here.
-- **Settings page.** Three sections: switched-off sites (list, remove, add), my rules
+- **Popup.** A status card for the current site: "Protected" with a filled shield, or
+  "Off on this site" with a crossed outline shield, the site name, and a badge when it is
+  a target site (state is shown by icon, words and colour together); a card with the
+  switch "Blocking on this site"; action rows for "Hide something on this page" and the
+  settings page. The blocked count is on the badge only (ADR-0013). On pages that are not
+  http or https a grey card says the extension does not run here.
+- **Settings page.** A header band, a row of three counts (switched-off sites, blocked
+  addresses, hidden parts), then cards: switched-off sites (list, remove, add), my rules
   (two lists by kind, with add and delete, and inline error text from the validator),
-  and file (save to file, load from file, with a result summary). A footer credits the
+  file (save to file, load from file, with a result summary), and the credits for the
   included lists from `lists/sources.json`.
 - **Element picker.** Described in ADR-0010.
 

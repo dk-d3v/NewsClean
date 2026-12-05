@@ -300,6 +300,19 @@ GitHub, and the runbook has been followed once from start to finish.
 **Risks and open questions.** Q-6, K-9. P1 items that are not finished by this point
 (R-6, R-9, R-10, R-13) may be moved to the next version by the project owner.
 
+**Status.** Prepared on 2026-12-05; the store submission waits for the project owner.
+Done: the extension icon (16 to 128 px, from one SVG); the README in English and
+Turkish; the privacy statement (`PRIVACY.md`); the store listing in both languages with
+the Privacy practices answers, three Turkish screenshots and promo tiles
+(`docs/store/`); the extension's name now carries "ad blocker" (`extName`); the release
+workflow (tag, checks, zip and rules report on a GitHub release); `docs/release-runbook.md`.
+At the project owner's request the popup and settings page were redesigned around
+status cards (light and dark themes, Lighthouse accessibility 100 on both). The release
+package was loaded in Chrome: three permissions, icons, no errors. Open, for the project
+owner: the developer account with 2-step verification, the first version number
+(1.0.0 suggested), the tag, the upload and the submission; English screenshots, which
+need a Chrome running in English.
+
 ---
 
 ## Risks

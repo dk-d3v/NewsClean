@@ -1,0 +1,50 @@
+name: Release
+
+# Runs when a version tag such as v1.0.0 is pushed: checks, builds, packages the
+# extension as a zip and attaches it to a GitHub release (ADR-0011). Uploading to the
+# Chrome Web Store stays a manual step (assumption A-7; docs/release-runbook.md).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check that the tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version ${version}" >&2
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - name: Package the extension
+        # The rules report stays out of the package; it is attached on its own
+        run: |
+          cd dist
+          zip -r "../newsclean-${VERSION}.zip" . -x 'reports/*'
+          cd ..
+          cp dist/reports/rules-report.json "rules-report-${VERSION}.json"
+          unzip -l "newsclean-${VERSION}.zip" | tail -1
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${GITHUB_REF_NAME}"
+          "newsclean-${VERSION}.zip" "rules-report-${VERSION}.json"
+          --title "NewsClean ${VERSION}" --generate-notes --verify-tag

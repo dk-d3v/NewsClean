@@ -167,6 +167,10 @@ for (const path of [
   cpSync(join(root, 'src', path), join(dist, path));
 }
 cpSync(join(root, 'src/_locales'), join(dist, '_locales'), { recursive: true });
+for (const size of [16, 32, 48, 128]) {
+  mkdirSync(join(dist, 'icons'), { recursive: true });
+  cpSync(join(root, `src/icons/icon-${size}.png`), join(dist, `icons/icon-${size}.png`));
+}
 
 // Manifest
 const pkg = readJson<{ version: string }>('package.json');

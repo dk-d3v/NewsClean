@@ -7,6 +7,7 @@ import type { ImportEntries, ImportReport, Result } from '../messages.ts';
 import { buildRuleFile, parseRuleFile } from '../rule-file.ts';
 import { hideKey, migrate, type HideRule, type StoredState } from '../state.ts';
 import { send } from '../ui/i18n.ts';
+import { rowMain, setCount } from './row.ts';
 import { checkHideRule, domParses } from '../validate.ts';
 
 const t = (key: string, ...subs: string[]): string => chrome.i18n.getMessage(key, subs);
@@ -80,7 +81,7 @@ export function initRules(): () => Promise<void> {
         text.className = 'rule-text';
         text.textContent = rule.pattern;
         item.append(
-          text,
+          rowMain(rule.pattern, text),
           deleteButton(
             rule.pattern,
             () => send({ type: 'deleteRule', kind: 'block', id: rule.id }),
@@ -90,6 +91,7 @@ export function initRules(): () => Promise<void> {
         return item;
       }),
     );
+    setCount('count-blocked', blockRules.length);
     blockList.hidden = blockRules.length === 0;
     blockEmpty.hidden = blockRules.length > 0;
 
@@ -105,7 +107,7 @@ export function initRules(): () => Promise<void> {
         selector.textContent = rule.selector;
         text.append(siteName, selector);
         item.append(
-          text,
+          rowMain(site, text),
           deleteButton(
             `${site} ${rule.selector}`,
             () => send({ type: 'deleteRule', kind: 'hide', site, id: rule.id }),
@@ -116,6 +118,7 @@ export function initRules(): () => Promise<void> {
       }),
     );
     hideList.replaceChildren(...hideItems);
+    setCount('count-hidden', hideItems.length);
     hideList.hidden = hideItems.length === 0;
     hideEmpty.hidden = hideItems.length > 0;
   }

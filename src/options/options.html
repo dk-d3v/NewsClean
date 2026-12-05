@@ -9,17 +9,41 @@
   </head>
   <body>
     <div class="page">
-      <header class="header">
+      <header class="hero">
         <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" />
           <path class="logo-mark" d="m8.5 12 2.5 2.5 4.5-5" />
         </svg>
-        <h1 data-i18n="optionsTitle"></h1>
+        <div>
+          <h1 data-i18n="optionsTitle"></h1>
+          <p class="tagline" data-i18n="optionsTagline"></p>
+        </div>
       </header>
+
+      <!-- At-a-glance counts of the user's own settings -->
+      <ul class="summary" aria-live="polite">
+        <li class="stat">
+          <span class="stat-value" id="count-disabled">0</span>
+          <span class="stat-label" data-i18n="summaryDisabled"></span>
+        </li>
+        <li class="stat">
+          <span class="stat-value" id="count-blocked">0</span>
+          <span class="stat-label" data-i18n="summaryBlocked"></span>
+        </li>
+        <li class="stat">
+          <span class="stat-value" id="count-hidden">0</span>
+          <span class="stat-label" data-i18n="summaryHidden"></span>
+        </li>
+      </ul>
 
       <main>
         <section class="card" aria-labelledby="disabled-heading">
-          <h2 id="disabled-heading" data-i18n="disabledHeading"></h2>
+          <h2 id="disabled-heading" class="section-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v8" />
+              <path d="M6.3 6.8a8 8 0 1 0 11.4 0" /></svg
+            ><span data-i18n="disabledHeading"></span>
+          </h2>
           <p class="muted" data-i18n="disabledIntro"></p>
 
           <ul class="site-list" id="site-list"></ul>
@@ -45,7 +69,12 @@
         </section>
 
         <section class="card" aria-labelledby="rules-heading">
-          <h2 id="rules-heading" data-i18n="rulesHeading"></h2>
+          <h2 id="rules-heading" class="section-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" />
+              <path d="M9 12h6" /></svg
+            ><span data-i18n="rulesHeading"></span>
+          </h2>
           <p class="muted" data-i18n="rulesIntro"></p>
 
           <h3 id="block-heading" data-i18n="blockHeading"></h3>
@@ -106,7 +135,12 @@
         </section>
 
         <section class="card" aria-labelledby="file-heading">
-          <h2 id="file-heading" data-i18n="fileHeading"></h2>
+          <h2 id="file-heading" class="section-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+              <path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" /></svg
+            ><span data-i18n="fileHeading"></span>
+          </h2>
           <p class="muted" data-i18n="fileIntro"></p>
           <div class="file-row">
             <button
@@ -129,7 +163,12 @@
         </section>
 
         <section class="card" aria-labelledby="credits-heading">
-          <h2 id="credits-heading" data-i18n="creditsHeading"></h2>
+          <h2 id="credits-heading" class="section-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" />
+              <path d="M8 7h7M8 11h5" /></svg
+            ><span data-i18n="creditsHeading"></span>
+          </h2>
           <p class="muted" data-i18n="creditsIntro"></p>
           <ul class="credits" id="credits"></ul>
         </section>
