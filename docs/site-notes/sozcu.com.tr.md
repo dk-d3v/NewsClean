@@ -32,6 +32,11 @@ is built on Bootstrap, whose utility classes (`d-flex`, `d-lg-flex`, `d-lg-block
 The article's related links ("İlginizi Çekebilir") still show with Taboola blocked. The
 site's own "Reklam Ver" footer link is navigation, not an ad.
 
+## Galleries
+
+sozcu.com.tr has no photo galleries (no link on the home page; `/galeri` returns 404 on
+2026-12-05).
+
 ## Ad-blocker wall
 
 None seen.

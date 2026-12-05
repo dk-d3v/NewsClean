@@ -32,6 +32,10 @@ The article page showed no ads, gaps or labels. Comments, related news and the s
 work. One image in the related-news box looked broken in a screenshot; no request was
 blocked for it, so it is not caused by the extension.
 
+## Galleries
+
+haberler.com has no photo galleries (no menu entry, none in its sitemaps on 2026-12-05).
+
 ## Ad-blocker wall
 
 None seen.

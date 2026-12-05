@@ -42,7 +42,8 @@ If the article no longer exists, pick a current one from the home page and updat
 - [ ] The video in the article plays (the site's own player).
 - [ ] Scrolling past the end of the article loads the next one, and the page stays responsive (scrolling 5,000 px takes about 4 seconds in the page check).
 - [ ] The home page sliders move.
-- [ ] A photo gallery on the site opens and moves to the next picture.
+- [ ] A photo gallery (an address with `/foto/`, linked from the home page) opens and
+      every picture loads while scrolling; its videos play.
 
 ## Speed
 

@@ -42,7 +42,8 @@ If the article no longer exists, pick a current one from the home page and updat
 - [ ] The embedded live stream (Sözcü TV) on the home page plays. A YouTube pre-roll ad may play first; that is a known leftover.
 - [ ] The related links ("İlginizi Çekebilir") show under the article.
 - [ ] The headline slider and the "GÜNÜN MANŞETLERİ" carousel move.
-- [ ] A photo gallery on the site opens and moves to the next picture.
+- [ ] (sozcu.com.tr has no photo galleries: no link on the home page and `/galeri`
+      returns 404 on 2026-12-05. If one appears, check that it opens and shows its pictures.)
 
 ## Speed
 

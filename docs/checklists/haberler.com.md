@@ -42,7 +42,8 @@ If the article no longer exists, pick a current one from the home page and updat
 - [ ] The columnists section ("YAZARLAR") is visible on the home page.
 - [ ] Comments load under the article and the comment box can be focused.
 - [ ] The headline slider on the home page moves.
-- [ ] A photo gallery on the site opens and moves to the next picture.
+- [ ] (haberler.com has no photo galleries: no menu entry and none in its sitemaps on
+      2026-12-05. If one appears, check that it opens and shows its pictures.)
 
 ## Speed
 
