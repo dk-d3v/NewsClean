@@ -55,7 +55,9 @@ and content change between loads. It shows the size of the effect, not a precise
 
 ## Decision
 
-Pending the project owner. The recommendation is to keep `generic.css` on all sites: its
-cost is about 25 ms of style work before DOMContentLoaded, with no effect on what the
-reader sees first. ADR-0004's fallback (target sites only) would save that time on other
-sites but leave blank ad boxes there.
+Decided by the project owner on 2026-12-05: `generic.css` stays on all sites, and the
+fallback of ADR-0004 (target sites only) is not taken. Its cost is about 25 ms of style
+work before DOMContentLoaded, with no consistent effect on what the reader sees first;
+the fallback would save that time on other sites but leave blank ad boxes there. The
+release speed check (system design section 9) repeats this comparison, so a growing cost
+would show.

@@ -81,4 +81,4 @@ puts it: narrow, hand-checked rules for a few sites.
 
 1. [ ] Compiler: hiding-rule parser, selector validation, exception handling, one-selector-per-rule output.
 2. [ ] Build check: reject any own-rule selector that matches `html` or `body`.
-3. [ ] Phase 2: measure page load on the three target sites with and without `generic.css`.
+3. [x] Phase 2: measure page load on the three target sites with and without `generic.css`. Done 2026-12-05 ([measurement](../measurements/2026-12-05-phase-2-speed.md)): about 25 ms more before DOMContentLoaded, no consistent effect on LCP; the project owner kept `generic.css` on all sites.
