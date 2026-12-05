@@ -214,6 +214,22 @@ blocking back on.
 
 **Risks and open questions.** Q-5, A-3, A-5, A-6.
 
+**Status.** Built on 2026-12-05. Done: Q-5 checked in the browser and closed; the popup
+shows no count and `activeTab` is dropped (ADR-0013). The state module, reconciler and
+message router with its queue and rollback (ADR-0008), with unit tests; the site switch
+(ADR-0006); the badge; the popup and the settings page with its first section, in
+Turkish and English, on shared design tokens with light and dark themes. Checked in
+Chrome: PRD scenario 2 (switching sozcu.com.tr off reloads the page, every ad script
+loads again and no stylesheet is applied) and scenario 4 (the badge count equals the
+requests the rules acted on); removing a site on the settings page turns blocking back
+on; an extension reload restores the switch from storage. Lighthouse accessibility is
+100 on both pages; keyboard use and focus were checked; the field border was raised to
+3:1. Not verified: a real Chrome restart, which the MCP plugin cannot perform; the
+English texts on screen (the browser runs in Turkish). Requests let through by the
+switch are not counted in the badge (ADR-0013). Known limitation: requests sent by the old
+page while it unloads are still blocked on a switched-off site (system design
+section 7).
+
 ---
 
 ## Phase 5: The user's own rules

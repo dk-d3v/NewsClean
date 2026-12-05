@@ -67,5 +67,5 @@ changing stored data in a breaking way.
 
 ## Action items
 
-1. [ ] Reconciler: derive the allow rule and all `excludeMatches` from `disabledSites`.
-2. [ ] In-browser check: switch a target site off, reload, confirm ads load and no stylesheet is injected; restart Chrome and confirm again.
+1. [x] Reconciler: derive the allow rule and all `excludeMatches` from `disabledSites`.
+2. [x] In-browser check: switch a target site off, reload, confirm ads load and no stylesheet is injected; restart Chrome and confirm again. Done 2026-12-05, except the Chrome restart, which the MCP plugin cannot perform; an extension reload (the update path) restored the switch from storage. A few requests sent by the old page while it unloads are still blocked; see system design section 7.

@@ -1,0 +1,40 @@
+{
+  "extDescription": {
+    "message": "Türk haber sitelerindeki reklamları ve bıraktıkları boşlukları kaldırır. Hiçbir veri toplamaz."
+  },
+  "popupSwitchLabel": { "message": "Bu sitede engelleme" },
+  "popupStateOn": { "message": "Açık" },
+  "popupStateOff": { "message": "Kapalı" },
+  "popupReloadNote": { "message": "Değiştirdiğinizde sayfa yeniden yüklenir." },
+  "popupTargetNote": { "message": "NewsClean'in bu site için kendi kuralları var." },
+  "popupCountNote": {
+    "message": "Simgedeki sayı, bu sayfada engellenen istek sayısıdır."
+  },
+  "popupUnsupported": { "message": "NewsClean bu sayfada çalışmaz." },
+  "popupSettings": { "message": "Ayarlar" },
+  "optionsTitle": { "message": "NewsClean ayarları" },
+  "disabledHeading": { "message": "Engellemenin kapalı olduğu siteler" },
+  "disabledIntro": {
+    "message": "NewsClean bu sitelerde hiçbir şey yapmaz. Buradaki bir site alt alan adlarını da kapsar."
+  },
+  "disabledEmpty": { "message": "Engelleme tüm sitelerde açık." },
+  "disabledRemove": { "message": "Yeniden aç" },
+  "disabledRemoveLabel": {
+    "message": "$SITE$ için engellemeyi yeniden aç",
+    "placeholders": { "site": { "content": "$1" } }
+  },
+  "addLabel": { "message": "Bir sitede engellemeyi kapat" },
+  "addHint": { "message": "example.com gibi bir site adı ya da bir sayfa adresi." },
+  "addButton": { "message": "Engellemeyi kapat" },
+  "creditsHeading": { "message": "Engelleme listeleri" },
+  "creditsIntro": {
+    "message": "NewsClean şu herkese açık listeleri değiştirmeden içerir; yazarlarına teşekkürler:"
+  },
+  "creditsLicence": { "message": "lisans" },
+  "error_invalid_site": { "message": "example.com gibi bir site adı yazın." },
+  "error_too_many_sites": { "message": "Engelleme en fazla 500 sitede kapalı olabilir." },
+  "error_newer_state": {
+    "message": "Bu ayarlar NewsClean'in daha yeni bir sürümüyle kaydedilmiş. Eklentiyi güncelleyin."
+  },
+  "error_apply_failed": { "message": "Chrome değişikliği uygulayamadı. Hiçbir şey değişmedi." }
+}

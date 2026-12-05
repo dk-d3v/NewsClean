@@ -63,6 +63,6 @@ updates.
 
 ## Action items
 
-1. [ ] State module: read, write, migrate by `schemaVersion`.
-2. [ ] Reconciler with unit tests against a fake `chrome` object.
-3. [ ] Message router with the change queue and rollback.
+1. [x] State module: read, write, migrate by `schemaVersion`.
+2. [x] Reconciler with unit tests against a fake `chrome` object.
+3. [x] Message router with the change queue and rollback.

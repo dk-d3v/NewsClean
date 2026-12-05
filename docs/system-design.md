@@ -46,7 +46,7 @@ for the target sites and for Turkish ad networks.
 | R-6 Late-loading ads hidden (P1) | A stylesheet applies to elements whenever they appear, so this comes with R-4. Empty wrappers that only script could detect are out of the first release | [ADR-0004](adr/0004-css-only-cosmetic-filtering.md) |
 | R-7 Per-site switch; off means the extension does nothing there | One allow-everything network rule for the site's pages, and the site excluded from every stylesheet and script registration | [ADR-0006](adr/0006-per-site-switch.md) |
 | R-8 Choice survives restart | Stored in `chrome.storage.local`; Chrome persists the derived rules and registrations; re-derived on every start | [ADR-0008](adr/0008-state-ownership.md) |
-| R-9 Counter on the icon (P1) | Chrome's built-in per-tab count of blocked requests, shown as the badge | [ADR-0009](adr/0009-blocked-counter.md) |
+| R-9 Counter on the icon (P1) | Chrome's built-in per-tab count of blocked requests, shown as the badge | [ADR-0009](adr/0009-blocked-counter.md), [ADR-0013](adr/0013-popup-without-blocked-count.md) |
 | R-10 Edit the list of switched-off sites (P1) | Settings page, section "Sites where blocking is off" | section 5.4 |
 | R-11 Pick an element | Picker script injected into the current tab on request | [ADR-0010](adr/0010-element-picker.md) |
 | R-12 Add and delete two kinds of rule | Settings page; rule model in section 6 | [ADR-0007](adr/0007-user-rules.md) |
@@ -58,7 +58,7 @@ for the target sites and for Turkish ad networks.
 | Quality (PRD section 7) | Design response |
 |---|---|
 | Privacy | No network code in the extension at all: no `fetch`, no remote list updates, no analytics. A CI check fails the build if the shipped code contains `fetch(`, `XMLHttpRequest`, `WebSocket` or `sendBeacon`. Storage is `chrome.storage.local`, never `sync`. |
-| Permissions | `declarativeNetRequest`, `storage`, `scripting`, `activeTab`, and host access to all sites. Only the host access produces the install warning the PRD already accepted. No `tabs`, `webRequest`, `webNavigation` or `cookies`. |
+| Permissions | `declarativeNetRequest`, `storage`, `scripting`, and host access to all sites. Only the host access produces the install warning the PRD already accepted. No `tabs`, `webRequest`, `webNavigation` or `cookies`. |
 | Speed | Network rules are matched inside Chrome. Stylesheets are static files. No script runs in pages. Checked per release by comparing page-load traces with the extension on and off. |
 | Safety | Compiled network rules are only of the kinds "block" and "allow", never "redirect" or "modify headers", and never apply to the page's own top-level document. Hiding uses only `display: none`. The build rejects any selector that would hide `html` or `body`. The per-site switch is one click away. |
 | Language | `chrome.i18n` with `_locales/tr` and `_locales/en`. English is the fallback locale. |
@@ -220,7 +220,7 @@ that is still displayed.
   "manifest_version": 3,
   "minimum_chrome_version": "120",
   "default_locale": "en",
-  "permissions": ["declarativeNetRequest", "storage", "scripting", "activeTab"],
+  "permissions": ["declarativeNetRequest", "storage", "scripting"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "service-worker.js", "type": "module" },
   "action": { "default_popup": "popup.html" },
@@ -266,7 +266,7 @@ switch always wins and a user's block rule always beats a list's exception.
 
 ### 5.4 User interface
 
-- **Popup.** Site name; switch "Blocking on this site"; blocked count for this tab;
+- **Popup.** Site name; switch "Blocking on this site"; (the blocked count is on the badge only, ADR-0013);
   button "Hide something on this page"; link to settings. On pages that are not http or
   https it shows one line saying the extension does not run here.
 - **Settings page.** Three sections: switched-off sites (list, remove, add), my rules
@@ -358,6 +358,7 @@ Pages read state directly from storage. Every change goes through the service wo
 | Derived rules or registrations drift from stored state (crash mid-update, Chrome update) | The reconciler runs on install, on update, on browser start and after every change. It is idempotent: it computes the full desired set and replaces what is there. |
 | Two changes arrive at once (popup and settings page) | The service worker runs changes one at a time through a single promise queue. |
 | A user rule fails to apply as a network rule | The reconciler reports the failing rule; the change is rolled back in storage and the page shows the error. |
+| During a reload of a switched-off site, the old page sends requests while it unloads (beacons, pixels in ad frames) | Chrome does not apply the site's allow rule to a document that is being torn down, so the lists can still block those few requests, and the badge may show a small number. The new page is not affected. Seen in phase 4; a second allow rule keyed on the request's initiator would cover most of them, but changes ADR-0006 and is not done. |
 | The user-hide script throws | It is wrapped in one `try`/`catch` and does nothing else on the page. The page is unaffected; the user's hidden element shows. |
 | A list rule hides real content on some site | The user switches the site off. The fix ships as an exception rule in the next release. |
 | A new extension version changes the stored schema | `schemaVersion` drives a migration in the update handler. Unknown future versions are left untouched. |
@@ -441,7 +442,7 @@ and the implementation plan refer to these ids.
 | Q-2 | Closed on 2026-12-05. EasyList gives 3,758 rules and the AdGuard Turkish filter 1,381 after conversion and compaction (section 8). | Measured in phase 2 | Closed |
 | Q-3 | Closed on 2026-12-05. Yes. The converter now ships as `@adguard/dnr-converter` (version 2.1.1, GPL-3.0-only); its API matches its documentation. Of EasyList's 55,862 network lines it could not convert 2,793, mostly options it does not support; the build counts them in the report. `npm audit` reports a vulnerable `zod` inside its parser; it runs only at build time on the committed list snapshots. | Phase 2 spike | Closed |
 | Q-4 | Closed on 2026-12-05. It asked whether the Chrome DevTools MCP plugin works with an extension that has network rules, registered stylesheets and a service worker. Answer: yes, on the phase 1 build. `list_pages` lists the service worker (as `sw-N`, a number that changes after each extension reload) and `evaluate_script` runs code in it, so registrations and enabled rulesets can be read from Chrome. Blocked requests show in `list_network_requests` as `net::ERR_BLOCKED_BY_CLIENT`, and in a development build (`npm run build:dev`, which adds `declarativeNetRequestFeedback`) `getMatchedRules` gives the count per rule. Hidden boxes are checked by computed style; an init script passed to `navigate_page` can record each ad slot's style the moment it is inserted, which is the test for R-5 (no flash). Not checked: whether the injected extension stylesheet itself can be seen from the page; computed styles make that unnecessary. | Phase 1 | Closed |
-| Q-5 | Does the built-in badge count need no further permission, and can the popup read the count with `activeTab`? Recalled from Chrome's behaviour, not confirmed in the documentation read for this design. | Phase 4 | Phase 4 |
+| Q-5 | Closed on 2026-12-05. The badge count needs no further permission. The popup cannot read it: `getBadgeText` returns a placeholder without the `declarativeNetRequestFeedback` permission, and `getMatchedRules` needs `activeTab` and is time- and rate-limited. The popup therefore shows no number and `activeTab` is dropped ([ADR-0013](adr/0013-popup-without-blocked-count.md)). | Phase 4 | Closed |
 | Q-6 | Closed on 2026-12-05. The project owner chose GPL-3.0; the repository carries the licence text in `LICENSE` and `package.json` names it `GPL-3.0-only`. It is compatible with both shipped lists (EasyList allows GPL-3.0 or later, the AdGuard Turkish filter is GPL-3.0) and with the build-time converter (GPL-3.0-only). The credits and licences of the lists are in `lists/README.md` and `lists/sources.json`. | Project owner | Closed |
 | Q-7 | Closed on 2026-12-05. EasyList from `https://easylist.to/easylist/easylist.txt`; the AdGuard Turkish filter from AdGuard's Manifest V3 variant, `https://filters.adtidy.org/extension/chromium-mv3/filters/13.txt`. Both are recorded in `lists/sources.json`. | Phase 2 | Closed |
 | Q-8 | Closed on 2026-12-05. It asked whether the Chrome Web Store's rules place any condition on ad blockers that this design does not meet. Answer: none that requires a design change. The rules create duties for later phases, listed in section 11.1. | Phase 0 | Closed |
@@ -459,7 +460,7 @@ each with the phase that has to act on it.
 | Remote code | All logic must be inside the package. Data from outside is allowed, logic is not. | Already met: no network code, and lists ship as static rulesets (section 2.2). Reading bundled rulesets as data rather than logic is an inference, since no page mentions rulesets. On the dashboard, declare "no remote code". | 6 |
 | Code readability | Obfuscation is forbidden. Minification is allowed. | Already met: the package is not minified (ADR-0011). Compiled rulesets are hard to read by hand, so the public repository has to hold the list snapshots and the compiler for a reviewer to rebuild them. That makes the repository public before submission (Q-6). | 6 |
 | Single purpose | One narrow, easy-to-understand purpose. Every permission requested is assumed to be used. | Ad blocking is the single purpose. The dashboard has a "single purpose description" field for it. | 6 |
-| Permissions | Ask for the narrowest permission that does the job, and justify each one on the dashboard. `<all_urls>` triggers a longer, in-depth review. | `<all_urls>` is needed for blocking and hiding on every site. `activeTab` overlaps with it: keep it only if the badge count or the picker needs it (Q-5), otherwise remove it. | 4 |
+| Permissions | Ask for the narrowest permission that does the job, and justify each one on the dashboard. `<all_urls>` triggers a longer, in-depth review. | `<all_urls>` is needed for blocking and hiding on every site. `activeTab` is not declared: neither the badge count nor the picker needs it (ADR-0013). | 4 |
 | User data | Data that is only stored locally still counts. The list of domains a user interacts with counts as browsing activity. Handling any user data requires a privacy policy and matching answers on the Privacy practices tab, and a mismatch between policy, answers and behaviour is itself a violation. | `disabledSites` and the user's rules per site are such data, even though they never leave the browser. The privacy statement (phase 6) is therefore required, not optional. It and the dashboard answers must say what is stored locally and that nothing is sent. Not yet checked: whether the disclosure-requirements page also asks for a notice inside the extension before the user first switches a site off or adds a rule. Read that page before building the popup. | 4, 6 |
 | Paywalls | Helping users get past paywalls or login walls is forbidden. | The project's own rules must hide ads only, never a paywall or login prompt. Write this into `docs/rule-authoring.md`. | 3 |
 | Listing text | A bare list of sites, brands or keywords is keyword spam, and so is one keyword repeated more than five times. The listing must not suggest a link with another company. Title, description and screenshots must be accurate. | Name the three target sites in a sentence that explains why, not as a list. Say plainly that NewsClean is not affiliated with them. Describe both the blocking and the hiding. The rules say nothing about "ad blocker" in the title. Used once and naturally, it is not keyword spam. | 6 |

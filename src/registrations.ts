@@ -18,9 +18,14 @@ export const ALL_PAGES = ['http://*/*', 'https://*/*'];
 
 /**
  * The stylesheet registrations of system design section 5.2: `generic.css` on all pages
- * and one stylesheet per target site.
+ * and one stylesheet per target site. Every registration excludes the sites where
+ * blocking is switched off (ADR-0006).
  */
-export function desiredRegistrations(sites: readonly Target[]): RegisteredContentScript[] {
+export function desiredRegistrations(
+  sites: readonly Target[],
+  disabledSites: readonly string[] = [],
+): RegisteredContentScript[] {
+  const exclude = disabledSites.length > 0 ? { excludeMatches: matchPatterns(disabledSites) } : {};
   const generic: RegisteredContentScript = {
     id: 'generic-css',
     css: ['css/generic.css'],
@@ -28,6 +33,7 @@ export function desiredRegistrations(sites: readonly Target[]): RegisteredConten
     runAt: 'document_start',
     allFrames: false,
     persistAcrossSessions: true,
+    ...exclude,
   };
   const perSite = sites.map((target): RegisteredContentScript => ({
     id: `site-css:${target.site}`,
@@ -36,6 +42,7 @@ export function desiredRegistrations(sites: readonly Target[]): RegisteredConten
     runAt: 'document_start',
     allFrames: false,
     persistAcrossSessions: true,
+    ...exclude,
   }));
   return [generic, ...perSite];
 }

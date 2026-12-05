@@ -4,7 +4,7 @@
  *   node tools/build.ts --dev   adds declarativeNetRequestFeedback (ADR-0001)
  */
 import { build } from 'esbuild';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkBudget, checkRuleset, findNetworkCalls } from './checks.ts';
@@ -129,19 +129,38 @@ for (const target of targets) {
 }
 report.hiding = { genericSelectors: generic.length, sites: siteReport, dropped: hiding.dropped };
 
-// Service worker
-await build({
-  entryPoints: [join(root, 'src/service-worker.ts')],
-  outfile: join(dist, 'service-worker.js'),
-  bundle: true,
-  format: 'esm',
-  target: 'chrome120',
-  minify: false,
-  logLevel: 'warning',
-});
-const networkCalls = findNetworkCalls(readFileSync(join(dist, 'service-worker.js'), 'utf8'));
-if (networkCalls.length > 0)
-  problems.push(`network code in service-worker.js: ${networkCalls.join(', ')}`);
+// Scripts: one bundle per entry point (ADR-0011)
+const entries = {
+  'service-worker.js': 'src/service-worker.ts',
+  'popup/popup.js': 'src/popup/popup.ts',
+  'options/options.js': 'src/options/options.ts',
+};
+for (const [out, entry] of Object.entries(entries)) {
+  await build({
+    entryPoints: [join(root, entry)],
+    outfile: join(dist, out),
+    bundle: true,
+    format: 'esm',
+    target: 'chrome120',
+    minify: false,
+    logLevel: 'warning',
+  });
+  const networkCalls = findNetworkCalls(readFileSync(join(dist, out), 'utf8'));
+  if (networkCalls.length > 0) problems.push(`network code in ${out}: ${networkCalls.join(', ')}`);
+}
+
+// Pages, stylesheets and messages, copied as they are
+for (const path of [
+  'popup/popup.html',
+  'popup/popup.css',
+  'options/options.html',
+  'options/options.css',
+  'ui/tokens.css',
+]) {
+  mkdirSync(dirname(join(dist, path)), { recursive: true });
+  cpSync(join(root, 'src', path), join(dist, path));
+}
+cpSync(join(root, 'src/_locales'), join(dist, '_locales'), { recursive: true });
 
 // Manifest
 const pkg = readJson<{ version: string }>('package.json');

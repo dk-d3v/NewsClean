@@ -1,0 +1,167 @@
+/*
+ * NewsClean design tokens, shared by the popup, the settings page and (phase 5) the
+ * picker's confirmation bar. Three layers: primitive values, semantic roles, component
+ * values. Components use only the semantic and component layers.
+ * Contrast of text against its background is noted in brackets (WCAG AA needs 4.5:1).
+ */
+
+:root {
+  /* Primitive */
+  --navy-700: #1e3a5f;
+  --navy-300: #93c5fd;
+  --slate-0: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --green-700: #15803d;
+  --green-400: #4ade80;
+  --red-700: #b91c1c;
+  --red-300: #fca5a5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-full: 999px;
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --line-height: 1.5;
+  --duration: 160ms;
+
+  /* Semantic, light theme */
+  --color-background: var(--slate-0);
+  --color-surface: var(--slate-50);
+  --color-text: var(--slate-900); /* 17.9:1 on background */
+  --color-text-muted: var(--slate-600); /* 7.6:1 on background, 7.2:1 on surface */
+  --color-border: var(--slate-300);
+  --color-primary: var(--navy-700); /* 11.5:1 on background */
+  --color-on-primary: var(--slate-0);
+  --color-link: var(--navy-700);
+  --color-success: var(--green-700); /* 5.0:1 on background */
+  --color-danger: var(--red-700); /* 6.5:1 on background, 6.2:1 on surface */
+  --color-focus: var(--navy-700);
+
+  /* Component */
+  --switch-track-off: var(--slate-500); /* 4.8:1 against the white thumb */
+  --switch-track-on: var(--green-700); /* 5.0:1 against the thumb */
+  --switch-thumb: var(--slate-0);
+  --button-bg: var(--color-primary);
+  --button-text: var(--color-on-primary);
+  --button-secondary-border: var(--color-border);
+  /* A form field's outline needs 3:1 against its background (WCAG 1.4.11) */
+  --input-border: var(--slate-500); /* 4.8:1 on background */
+  --focus-ring: 0 0 0 3px var(--color-focus);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: var(--slate-900);
+    --color-surface: var(--slate-800);
+    --color-text: var(--slate-50); /* 17.1:1 on background */
+    --color-text-muted: var(--slate-400); /* 7.0:1 on background, 5.7:1 on surface */
+    --color-border: var(--slate-700);
+    --color-primary: var(--navy-300);
+    --color-on-primary: var(--slate-900); /* 9.9:1 on navy-300 */
+    --color-link: var(--navy-300); /* 9.9:1 on background, 8.1:1 on surface */
+    --color-success: var(--green-400); /* 10.2:1 on background */
+    --color-danger: var(--red-300); /* 7.7:1 on surface */
+    --color-focus: var(--navy-300);
+    --switch-track-off: var(--slate-500); /* 3.8:1 on background */
+    --switch-track-on: var(--green-700); /* 3.6:1 on background */
+    --input-border: var(--slate-400); /* 7.0:1 on background */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}
+
+/* Shared base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+a {
+  color: var(--color-link);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+
+.button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter var(--duration) ease;
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--button-secondary-border);
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

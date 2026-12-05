@@ -31,6 +31,7 @@ owner approves them.
 | [0010](adr/0010-element-picker.md) | Inject the element picker on demand and generate a conservative selector |
 | [0011](adr/0011-technology-stack.md) | TypeScript, esbuild and Vitest, with no frameworks |
 | [0012](adr/0012-skip-the-stage-0-comparison.md) | Skip the stage 0 comparison against existing ad blockers that PRD v1.0 required |
+| [0013](adr/0013-popup-without-blocked-count.md) | Show the blocked count only on the badge, and drop the activeTab permission |
 
 ## The design in five sentences
 

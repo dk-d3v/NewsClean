@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NewsClean</title>
+    <link rel="stylesheet" href="../ui/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" />
+        <path class="logo-mark" d="m8.5 12 2.5 2.5 4.5-5" />
+      </svg>
+      <span class="wordmark">NewsClean</span>
+    </header>
+
+    <main class="main">
+      <section id="supported" hidden>
+        <p class="site" id="site"></p>
+        <div class="switch-row">
+          <label class="switch-label" for="switch" data-i18n="popupSwitchLabel"></label>
+          <input type="checkbox" role="switch" id="switch" class="switch" aria-describedby="note" />
+        </div>
+        <p class="state" id="state" aria-live="polite"></p>
+        <p class="error" id="error" role="alert" hidden></p>
+        <p class="muted" id="note" data-i18n="popupReloadNote"></p>
+        <p class="muted" id="target-note" data-i18n="popupTargetNote" hidden></p>
+        <p class="muted" data-i18n="popupCountNote"></p>
+      </section>
+
+      <p id="unsupported" class="muted" data-i18n="popupUnsupported" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <button
+        type="button"
+        class="button button--secondary"
+        id="settings"
+        data-i18n="popupSettings"
+      ></button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 # ADR-0009: Show the blocked count with Chrome's built-in per-tab badge
 
-**Status:** Proposed
+**Status:** Proposed; point 2 changed by [ADR-0013](0013-popup-without-blocked-count.md)
 **Date:** 2026-12-05
 **Deciders:** Project owner
 
@@ -17,8 +17,10 @@ requests its rules acted on in each tab (`setExtensionActionOptions` with
 ## Decision
 
 1. Turn on Chrome's built-in count as the badge. The extension writes no counting code.
-2. The popup shows the same number, read from the badge of the active tab; the
-   `activeTab` permission, which causes no install warning, is declared for this.
+2. ~~The popup shows the same number, read from the badge of the active tab; the
+   `activeTab` permission, which causes no install warning, is declared for this.~~
+   Changed by ADR-0013: the badge cannot be read without a debugging permission, so the
+   popup shows no number and `activeTab` is not declared.
 3. The number means **blocked network requests**, not hidden boxes (assumption A-6). The
    popup's wording says "requests blocked on this page".
 4. On a switched-off site the badge gets no special marker in the first release; the
@@ -62,5 +64,5 @@ users expect.
 
 ## Action items
 
-1. [ ] Phase 4, first task: confirm Q-5 in the browser.
-2. [ ] Reconciler sets the badge option on start; badge colour chosen for contrast in light and dark themes.
+1. [x] Phase 4, first task: confirm Q-5 in the browser. Done 2026-12-05, see ADR-0013.
+2. [x] Reconciler sets the badge option on start; badge colour chosen for contrast in light and dark themes.

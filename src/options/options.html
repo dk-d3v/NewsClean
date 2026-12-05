@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NewsClean</title>
+    <link rel="stylesheet" href="../ui/tokens.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" />
+          <path class="logo-mark" d="m8.5 12 2.5 2.5 4.5-5" />
+        </svg>
+        <h1 data-i18n="optionsTitle"></h1>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="disabled-heading">
+          <h2 id="disabled-heading" data-i18n="disabledHeading"></h2>
+          <p class="muted" data-i18n="disabledIntro"></p>
+
+          <ul class="site-list" id="site-list"></ul>
+          <p class="muted" id="site-list-empty" data-i18n="disabledEmpty" hidden></p>
+
+          <form class="add-form" id="add-form" novalidate>
+            <label for="add-input" data-i18n="addLabel"></label>
+            <p class="muted" id="add-hint" data-i18n="addHint"></p>
+            <div class="add-row">
+              <input
+                type="text"
+                id="add-input"
+                class="input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="example.com"
+                aria-describedby="add-hint add-error"
+              />
+              <button type="submit" class="button" data-i18n="addButton"></button>
+            </div>
+            <p class="error" id="add-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="credits-heading">
+          <h2 id="credits-heading" data-i18n="creditsHeading"></h2>
+          <p class="muted" data-i18n="creditsIntro"></p>
+          <ul class="credits" id="credits"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

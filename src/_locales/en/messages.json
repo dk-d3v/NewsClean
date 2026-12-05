@@ -1,0 +1,40 @@
+{
+  "extDescription": {
+    "message": "Removes ads, and the gaps they leave, from Turkish news sites. Collects nothing."
+  },
+  "popupSwitchLabel": { "message": "Blocking on this site" },
+  "popupStateOn": { "message": "On" },
+  "popupStateOff": { "message": "Off" },
+  "popupReloadNote": { "message": "The page reloads when you change this." },
+  "popupTargetNote": { "message": "NewsClean has its own rules for this site." },
+  "popupCountNote": {
+    "message": "The number on the icon is how many requests were blocked on this page."
+  },
+  "popupUnsupported": { "message": "NewsClean does not run on this page." },
+  "popupSettings": { "message": "Settings" },
+  "optionsTitle": { "message": "NewsClean settings" },
+  "disabledHeading": { "message": "Sites where blocking is off" },
+  "disabledIntro": {
+    "message": "NewsClean does nothing on these sites. A site here also covers its subdomains."
+  },
+  "disabledEmpty": { "message": "Blocking is on for every site." },
+  "disabledRemove": { "message": "Turn back on" },
+  "disabledRemoveLabel": {
+    "message": "Turn blocking back on for $SITE$",
+    "placeholders": { "site": { "content": "$1" } }
+  },
+  "addLabel": { "message": "Turn blocking off for a site" },
+  "addHint": { "message": "A site name such as example.com, or a page address." },
+  "addButton": { "message": "Turn off" },
+  "creditsHeading": { "message": "Block lists" },
+  "creditsIntro": {
+    "message": "NewsClean includes these public lists, unchanged, with thanks to their authors:"
+  },
+  "creditsLicence": { "message": "licence" },
+  "error_invalid_site": { "message": "Enter a site name such as example.com." },
+  "error_too_many_sites": { "message": "Blocking can be off for at most 500 sites." },
+  "error_newer_state": {
+    "message": "These settings were saved by a newer version of NewsClean. Update the extension."
+  },
+  "error_apply_failed": { "message": "Chrome could not apply the change. Nothing was changed." }
+}
